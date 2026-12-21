@@ -376,43 +376,37 @@
   measure();
 })();
 
-// メニュー：タブで開く／閉じるボタン・リンク・Escで閉じる。開いている間は後ろをスクロールさせない
+// メニュー：右端の縦長タブ
+//   PC（カーソルあり）：乗せると横に広がってリンクが出る／外すと戻る
+//   スマホ：タップで広がる／外側をタップ・リンクを押す・Escで閉じる。キーボードで入ったときも広がる
 (function () {
-  var openBtn = document.getElementById('menuOpenBtn');
-  var closeBtn = document.getElementById('menuCloseBtn');
-  var overlay = document.getElementById('menuOverlay');
-  if (!openBtn || !closeBtn || !overlay) return;
-  var links = overlay.querySelectorAll('.menu-nav-link');
-
-  function open() {
-    overlay.removeAttribute('inert');
-    overlay.setAttribute('aria-hidden', 'false');
-    overlay.classList.add('is-open');
-    openBtn.setAttribute('aria-expanded', 'true');
-    document.documentElement.classList.add('menu-open');
-    closeBtn.focus({ preventScroll: true });
+  var nav = document.getElementById('sideMenu');
+  var tab = document.getElementById('sideMenuTab');
+  if (!nav || !tab) return;
+  var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function setOpen(v) {
+    nav.classList.toggle('is-open', v);
+    tab.setAttribute('aria-expanded', v ? 'true' : 'false');
   }
-  function close(returnFocus) {
-    overlay.classList.remove('is-open');
-    overlay.setAttribute('aria-hidden', 'true');
-    overlay.setAttribute('inert', '');
-    openBtn.setAttribute('aria-expanded', 'false');
-    document.documentElement.classList.remove('menu-open');
-    if (returnFocus) openBtn.focus({ preventScroll: true });
+  if (fine) {
+    nav.addEventListener('mouseenter', function () { setOpen(true); });
+    nav.addEventListener('mouseleave', function () { if (!nav.contains(document.activeElement) || document.activeElement === tab) setOpen(false); });
   }
-  openBtn.addEventListener('click', open);
-  closeBtn.addEventListener('click', function () { close(true); });
-  links.forEach(function (a) { a.addEventListener('click', function () { close(false); }); });
+  // PCは乗せた時点で開いているので、押しても閉じないようにする。スマホは押すたびに開く・閉じる
+  tab.addEventListener('click', function () { setOpen(fine ? true : !nav.classList.contains('is-open')); });
+  // キーボードで入ったときだけ広げる（タップやクリックでのフォーカスは、下の click に任せる）
+  nav.addEventListener('focusin', function (e) {
+    var kb = false;
+    try { kb = e.target.matches(':focus-visible'); } catch (err) { kb = true; }
+    if (kb) setOpen(true);
+  });
+  nav.addEventListener('focusout', function (e) { if (!nav.contains(e.relatedTarget)) setOpen(false); });
+  nav.querySelectorAll('.side-menu-link').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); a.blur(); });
+  });
+  document.addEventListener('pointerdown', function (e) { if (!nav.contains(e.target)) setOpen(false); });
   document.addEventListener('keydown', function (e) {
-    if (!overlay.classList.contains('is-open')) return;
-    if (e.key === 'Escape') { close(true); return; }
-    // Tab はメニューの中だけを回る
-    if (e.key === 'Tab') {
-      var f = [closeBtn].concat(Array.prototype.slice.call(links));
-      var i = f.indexOf(document.activeElement);
-      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-    }
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); tab.focus({ preventScroll: true }); }
   });
 })();
 

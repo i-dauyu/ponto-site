@@ -8,22 +8,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222c">
+  <link rel="stylesheet" href="style.css?v=20261222e">
 </head>
 <body>
 
-  <!-- メニュー：右上のタブを押すと、緑の画面が全面に開く -->
-  <button type="button" class="menu-tab" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">メニュー</button>
-  <nav class="menu-overlay" id="menuOverlay" aria-label="メニュー" aria-hidden="true" inert>
-    <div class="menu-overlay-top">
-      <span class="menu-overlay-brand">ponto<span class="period-red">.</span></span>
-      <button type="button" class="menu-close-btn" id="menuCloseBtn">閉じる</button>
-    </div>
-    <ul class="menu-nav-list">
-      <li><a href="#services" class="menu-nav-link">できること</a></li>
-      <li><a href="#work" class="menu-nav-link">制作例</a></li>
-      <li><a href="#pricing" class="menu-nav-link">料金とながれ</a></li>
-      <li><a href="#contact" class="menu-nav-link">相談する</a></li>
+  <!-- メニュー：画面の右端に固定した縦長のタブ。PCはカーソルを乗せる・スマホはタップで横に広がってリンクが出る -->
+  <nav class="side-menu" id="sideMenu" aria-label="メニュー">
+    <button type="button" class="side-menu-tab" id="sideMenuTab" aria-expanded="false" aria-controls="sideMenuPanel">メニュー</button>
+    <ul class="side-menu-panel" id="sideMenuPanel">
+      <li><a href="#profile" class="side-menu-link">プロフィール</a></li>
+      <li><a href="#services" class="side-menu-link">できること</a></li>
+      <li><a href="#work" class="side-menu-link">制作例</a></li>
+      <li><a href="#pricing" class="side-menu-link">料金とながれ</a></li>
+      <li><a href="#contact" class="side-menu-link side-menu-link--cta">相談する</a></li>
     </ul>
   </nav>
 
@@ -326,6 +323,6 @@
     <span class="footer-wm-line footer-wm-2">ponto<span class="period-red">.</span></span>
   </div>
 
-  <script src="script.js?v=20261222c"></script>
+  <script src="script.js?v=20261222e"></script>
 </body>
 </html>
