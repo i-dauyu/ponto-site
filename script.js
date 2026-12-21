@@ -235,66 +235,18 @@
   }
 
   // ---- 集中線 ----
-  // パソコンの輪郭（開いた写真の中の割合：ふた・本体・手）。線はこの外側から始めて、パソコンと画面の文字には重ねない
-  var SHAPE = [
-    [0.225, 0.100, 0.782, 0.692], // ふた（画面）
-    [0.152, 0.680, 0.846, 0.852], // 本体（キーボード）
-    [0.370, 0.820, 0.632, 1.000]  // 手
-  ];
-  var NS = 'http://www.w3.org/2000/svg';
-  var sticky = section.querySelector('.lf-sticky');
-  var burstSvg = document.createElementNS(NS, 'svg');
-  burstSvg.setAttribute('class', 'lf-burst');
-  burstSvg.setAttribute('aria-hidden', 'true');
-  sticky.appendChild(burstSvg);
+  // 素材（images/lf-burst.webp）を写真とパソコンの切り抜きの間に重ねて、少し大きくなりながらパカッと出す
+  // 0.9秒で消す。戻したら消して、もう一度開いたらまた出す
   var armed = true, burstTimer = 0;
-
   function clearBurst() {
     clearTimeout(burstTimer);
-    while (burstSvg.firstChild) burstSvg.removeChild(burstSvg.firstChild);
+    frame.classList.remove('is-burst');
   }
   function burst() {
     clearBurst();
-    var box = sticky.getBoundingClientRect();
-    var f = frame.getBoundingClientRect();
-    var W = box.width, H = box.height;
-    burstSvg.setAttribute('viewBox', '0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0));
-    // 写真の位置をスティッキーの箱の座標に直す
-    var rects = SHAPE.map(function (r) {
-      return [f.left - box.left + r[0] * f.width, f.top - box.top + r[1] * f.height, f.left - box.left + r[2] * f.width, f.top - box.top + r[3] * f.height];
-    });
-    var cx = f.left - box.left + 0.5 * f.width, cy = f.top - box.top + 0.42 * f.height;
-    var k = Math.min(1.2, Math.max(0.55, f.width / 1536)); // 線の太さ・長さの物差し
-    var margin = 10;
-    function inside(x, y) { for (var i = 0; i < rects.length; i++) { var r = rects[i]; if (x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]) return true; } return false; }
-    var N = 34;
-    for (var i = 0; i < N; i++) {
-      var ang = (i / N) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
-      var dx = Math.cos(ang), dy = Math.sin(ang);
-      // 真下（手のある方向）は出さない
-      if (dy > 0.82) continue;
-      // パソコンの外に出るところまで進む
-      var t = 0;
-      while (inside(cx + dx * t, cy + dy * t) && t < 4000) t += 4;
-      t += 28 * k;
-      var x1 = cx + dx * t, y1 = cy + dy * t;
-      // 画面の端からはみ出さない長さにする
-      var want = (90 + Math.random() * 130) * k * (i % 3 === 0 ? 1.35 : 1);
-      var room = Infinity;
-      if (dx > 0) room = Math.min(room, (W - margin - x1) / dx); else if (dx < 0) room = Math.min(room, (margin - x1) / dx);
-      if (dy > 0) room = Math.min(room, (H - margin - y1) / dy); else if (dy < 0) room = Math.min(room, (margin - y1) / dy);
-      var len = Math.min(want, room);
-      if (!(len > want * 0.4) || x1 < margin || x1 > W - margin || y1 < margin || y1 > H - margin) continue;
-      var ln = document.createElementNS(NS, 'line');
-      ln.setAttribute('x1', x1.toFixed(1)); ln.setAttribute('y1', y1.toFixed(1));
-      ln.setAttribute('x2', (x1 + dx * len).toFixed(1)); ln.setAttribute('y2', (y1 + dy * len).toFixed(1));
-      ln.setAttribute('pathLength', '1');
-      ln.setAttribute('stroke-width', ((i % 4 === 0 ? 9 : 5) * k).toFixed(1));
-      ln.style.animationDelay = Math.round(Math.random() * 70) + 'ms';
-      burstSvg.appendChild(ln);
-    }
-    // 短く出て、すぐ消す
-    burstTimer = setTimeout(clearBurst, 900);
+    void frame.offsetWidth; // アニメーションを最初から出し直す
+    frame.classList.add('is-burst');
+    burstTimer = setTimeout(clearBurst, 950);
   }
 
   function tick() {

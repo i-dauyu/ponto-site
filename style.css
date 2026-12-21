@@ -1848,29 +1848,47 @@ html.menu-open { overflow: hidden; }
 }
 
 /* =========================================================
-   パソコンが開き切った瞬間の集中線（script.js が線を描いて、0.9秒で消す）
-   線はパソコンの輪郭の外から外向きに伸びて、そのまま外へ抜けて消える
+   パソコンが開き切った瞬間の集中線（素材：images/lf-burst.webp）
+   - 重なり：写真（z1〜3）→ 集中線 → パソコンの切り抜き → 画面（z4）。中心の空いた所がパソコンの後ろに来る
+   - 切り抜きは集中線が出ている間だけ見せる。script.js が .is-burst を0.95秒だけ付ける
    ========================================================= */
-.lf-burst {
+.lf-burst-img,
+.lf-cutout {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 5;
+  z-index: 3;
   pointer-events: none;
-  overflow: visible;
+  visibility: hidden;
 }
-.lf-burst line {
-  stroke: var(--ink-black);
-  stroke-linecap: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  animation: lf-ray 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.lf-burst-img {
+  left: 50%;
+  top: 46%;
+  width: 108%;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
 }
-@keyframes lf-ray {
-  0% { stroke-dashoffset: 1; opacity: 1; }
-  38% { stroke-dashoffset: 0; opacity: 1; }
-  100% { stroke-dashoffset: -1; opacity: 0; }
+.lf-cutout { inset: 0; width: 100%; height: 100%; }
+.lf-stage.is-burst .lf-cutout { visibility: visible; }
+.lf-stage.is-burst .lf-burst-img {
+  visibility: visible;
+  animation: lf-pop 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lf-pop {
+  0% { opacity: 0; scale: 0.72; }
+  18% { opacity: 1; scale: 1.06; }
+  36% { opacity: 1; scale: 1; }
+  70% { opacity: 1; scale: 1.01; }
+  100% { opacity: 0; scale: 1.04; }
+}
+@media (max-width: 750px) {
+  /* スマホは写真の下端に腕を隠すぼかしがあるので、そこより下には線を出さない
+     （集中線の箱の高さの67〜72%が、写真の下端のぼかしの位置。比率は画面幅によらず同じ） */
+  .lf-burst-img {
+    width: 130%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 67%, transparent 72%);
+    mask-image: linear-gradient(to bottom, #000 67%, transparent 72%);
+  }
 }
 
 /* =========================================================
