@@ -1519,10 +1519,9 @@ body { font-size: 18px; line-height: 1.8; }
 }
 
 /* =========================================================
-   アイコン素材（飾り・alt空）：ヒーローだけに置く
-   - 右：ブラウザ（右上・大・端で切れる）→ Wi-Fi → 盾 → リンク → スマホ（青い帯にまたがる）
-   - 左：とげとげステッカー → コード（大・端で切れる）→ チェック → 虫めがね（帯にまたがる）→ 地球
-   - マウスは相談ボタンの右下でボタンを指す。文字とボタンの周りは空ける
+   アイコン素材（飾り・alt空）：ページ全体に散らす
+   - ファーストビューはパソコン関連、ほかの素材は下のセクションの見出しの上や入口に散らす
+   - 大きい素材は端で少し切れさせ、小さい素材は斜めに連ねる。文字とボタンの周りは空ける
    - 動き：読み込み時に順番にポンと出る → ふわふわ揺れる → PCではカーソルが近づいた素材だけ、素材ごとに別の動き
      （回転は rotate、揺れは translate、カーソルへの反応は transform と別々のプロパティで重ねる）
    ========================================================= */
@@ -1557,50 +1556,73 @@ body { font-size: 18px; line-height: 1.8; }
 /* 帯にまたがせるため、ヒーローは横方向だけ切る */
 .hero { overflow: visible; overflow-x: clip; }
 
-/* 右側 */
-.deco-hero-browser { width: 280px; right: -80px; top: 100px; --r: -6deg; --d: 26; --i: 0; --fd: 6s; }
-.deco-hero-wifi { width: 40px; left: calc(50% + 430px); top: 330px; --r: 12deg; --d: -14; --i: 3; --fd: 4.2s; --fy: -10px; }
-.deco-hero-shield { width: 110px; right: 60px; top: 400px; --r: 8deg; --d: 18; --i: 5; --fd: 5.4s; }
-.deco-hero-link { width: 48px; left: calc(50% - 50px); top: 720px; --r: -12deg; --d: -12; --i: 7; --fd: 4.6s; }
-.deco-hero-phone { width: 150px; right: 190px; bottom: -6px; z-index: 30; --r: 10deg; --d: 16; --i: 8; --fd: 5.8s; --fy: -6px; }
-.deco-hero-mouse { width: 44px; left: calc(50% + 170px); top: 560px; --r: -18deg; --d: 8; --i: 9; --fd: 3.6s; --fy: -5px; --fr: -4deg; }
-/* 左側 */
-.deco-hero-code { width: 260px; left: -80px; top: 330px; --r: -8deg; --d: 22; --i: 1; --fd: 6.4s; }
-.deco-hero-check { width: 36px; left: 330px; top: 600px; --r: -10deg; --d: -16; --i: 4; --fd: 4.4s; --fy: -10px; }
-.deco-hero-magnifier { width: 190px; left: 110px; bottom: 2px; z-index: 30; --r: 12deg; --d: 18; --i: 2; --fd: 5.2s; --fy: -6px; }
-.deco-hero-globe { width: 80px; left: 200px; top: 680px; --r: 8deg; --d: -10; --i: 6; --fd: 4.8s; --fr: -6deg; }
+/* ファーストビュー：パソコン関連の素材だけ（右上ブラウザ・右下スマホ・ボタン横マウス／左下コード・見出し左のWi-Fi・左上の奥にフォルダ） */
+.deco-hero-browser { width: 280px; right: -80px; top: 100px; --r: -6deg; --i: 0; --fd: 6s; }
+.deco-hero-wifi { width: 40px; left: calc(50% - 470px); top: 330px; --r: -12deg; --i: 3; --fd: 4.2s; --fy: -10px; }
+.deco-hero-phone { width: 150px; right: 190px; bottom: -6px; z-index: 30; --r: 10deg; --i: 4; --fd: 5.8s; --fy: -6px; }
+.deco-hero-mouse { width: 44px; left: calc(50% + 170px); top: 560px; --r: -18deg; --i: 5; --fd: 3.6s; --fy: -5px; --fr: -4deg; }
+.deco-hero-code { width: 260px; left: -80px; top: 640px; --r: -8deg; --i: 1; --fd: 6.4s; }
 
-/* 余白を埋める大きなぼかし素材（遠近感）
-   - 奥（far）：少し小さめ・薄め・弱いぼかし、くっきりした素材より後ろ、マウスにはあまり動かない
-   - 手前（near）：大きく・強いぼかし、いちばん前、マウスに大きく動く。文字とボタンの上には置かない */
+/* ぼかし素材（遠近感）
+   - 奥（far）：少し小さめ・薄め・弱いぼかし、くっきりした素材より後ろ
+   - 手前（near）：大きく・強いぼかし。文字とボタンの上には置かない */
 .deco-blur { --fd: 8s; --fy: -14px; --fr: 3deg; }
-.deco-blur--far { z-index: 2; opacity: 0.6; filter: blur(5px); --d: 6; }
-.deco-blur--near { z-index: 8; filter: blur(11px); --d: 44; }
+.deco-blur--far { z-index: 2; opacity: 0.6; filter: blur(5px); }
+.deco-blur--near { z-index: 8; filter: blur(11px); }
 @keyframes deco-pop-far { from { scale: 0.6; opacity: 0; } to { scale: 1; opacity: 0.6; } }
 .deco-blur--far { animation-name: deco-pop-far, deco-float; }
 
-.deco-hero-bell { width: 230px; left: calc(50% - 640px); top: -40px; --r: -14deg; --i: 2; }
-.deco-hero-bookmark { width: 190px; right: calc(50% - 540px); top: -70px; --r: 12deg; --i: 4; --fd: 9s; }
-.deco-hero-mail { width: 240px; left: calc(50% - 600px); top: 640px; --r: 10deg; --i: 6; --d: 52; }
-.deco-hero-folder { width: 260px; left: calc(50% + 200px); top: 660px; --r: -10deg; --i: 8; --fd: 9.5s; }
-.deco-hero-chat { width: 190px; left: -70px; right: auto; top: 580px; --r: 14deg; --i: 5; --d: 36; --fd: 7s; }
+.deco-hero-folder { width: 230px; left: calc(50% - 640px); top: 20px; --r: -10deg; --i: 2; --fd: 9.5s; }
+
+/* ヒーローより下のセクション：見出しの上やセクションの入口に、1画面に1〜3個まで
+   画面に入ったときにポンと出す（script.js が .is-in を付ける） */
+.we-build, .pricing-section { position: relative; overflow-x: clip; }
+html.deco-js .deco-s:not(.is-in) { animation-play-state: paused; }
+
+/* できること：見出しの上にチェック → 左下に盾 → 右端に吹き出し（ぼかし・端で切れる） */
+.deco-s-check { width: 44px; left: 520px; top: 120px; --r: -10deg; --i: 0; --fd: 4.4s; --fy: -10px; }
+.deco-s-shield { width: 130px; left: 150px; top: 720px; --r: 8deg; --i: 1; --fd: 5.4s; }
+.deco-s-chat { width: 240px; right: -70px; top: 660px; --r: 14deg; --i: 2; --fd: 7s; }
+/* ponto.について：見出しの左下に地球（端で切れる）→ 右にリンク → 制作例の入口の右端に虫めがね */
+.deco-s-globe { width: 180px; left: -50px; top: 380px; --r: 8deg; --i: 0; --fd: 6s; --fr: -6deg; }
+.deco-s-link { width: 56px; left: calc(50% + 420px); top: 250px; --r: -12deg; --i: 1; --fd: 4.6s; }
+.deco-s-magnifier { width: 220px; right: -50px; top: 640px; --r: 12deg; --i: 2; --fd: 5.2s; }
+/* 料金とながれ：見出しの横にしおり、入口の右端にベル（奥のぼかし・上のセクションにまたがる） */
+.deco-s-bookmark { width: 100px; left: 820px; top: 100px; --r: 12deg; --i: 0; --fd: 5s; }
+.deco-s-bell { width: 220px; right: -40px; top: 30px; --r: -14deg; --i: 1; }
+/* フッター：相談の入口に封筒 */
+.deco-s-mail { width: 180px; left: 540px; top: 80px; --r: 10deg; --i: 0; --fd: 6.5s; }
+
+/* PC中幅（〜1180px）：見出しとカードが近いので、虫めがねはセクションの入口（右上）へ、封筒はメニューの手前へ */
+@media (min-width: 751px) and (max-width: 1180px) {
+  .deco-s-magnifier { width: 160px; right: -40px; top: 50px; }
+  .deco-s-mail { width: 150px; left: 400px; top: 100px; }
+  .deco-s-bell { width: 160px; top: 10px; }
+}
+
+/* タブレット幅（〜900px）：文字の横幅が詰まるので、ブラウザを小さく、封筒は右端へ */
+@media (min-width: 751px) and (max-width: 900px) {
+  .deco-hero-browser { width: 200px; right: -60px; }
+  .deco-s-mail { width: 120px; left: auto; right: -20px; top: 20px; }
+}
 
 @media (max-width: 750px) {
   .deco-blur--near { filter: blur(7px); }
-  .deco-hero-bell { width: 130px; left: 104px; top: -46px; }
-  .deco-hero-mail { width: 100px; left: 180px; top: 500px; z-index: 2; opacity: 0.75; filter: blur(5px); }
-  .deco-hero-chat { width: 100px; left: -52px; right: auto; top: 382px; }
-  .deco-hero-bookmark, .deco-hero-folder { display: none; }
+  /* ファーストビュー */
+  .deco-hero-folder { width: 90px; left: 6px; top: 34px; }
   .deco-hero-browser { width: 100px; right: -28px; top: 18px; }
-  .deco-hero-wifi { width: 26px; left: 156px; top: 60px; }
-  .deco-hero-shield { width: 70px; right: -24px; top: 262px; }
-  .deco-hero-link { width: 36px; left: 196px; top: auto; bottom: 52px; }
+  .deco-hero-wifi { width: 34px; left: 36px; top: 540px; }
   .deco-hero-phone { width: 76px; right: 22px; bottom: 0; }
   .deco-hero-mouse { width: 40px; left: calc(50% + 140px); top: 404px; }
   .deco-hero-code { width: 110px; left: -54px; top: 292px; }
-  .deco-hero-check { width: 28px; left: 28px; top: 70px; }
-  .deco-hero-magnifier { width: 96px; left: 76px; bottom: 24px; }
-  .deco-hero-globe { width: 56px; left: 6px; top: 536px; bottom: auto; }
+  /* 下のセクション：詰め込まないよう、吹き出し・リンク・ベルは出さない */
+  .deco-s-chat, .deco-s-link, .deco-s-bell { display: none; }
+  .deco-s-check { width: 30px; left: 236px; top: 96px; }
+  .deco-s-shield { width: 66px; left: auto; right: -16px; top: 150px; }
+  .deco-s-globe { width: 56px; left: auto; right: 18px; top: 66px; }
+  .deco-s-magnifier { width: 64px; right: 18px; top: 376px; }
+  .deco-s-bookmark { width: 54px; left: auto; right: 24px; top: 70px; }
+  .deco-s-mail { width: 84px; left: auto; right: -14px; top: 60px; }
 }
 
 /* 動きを減らす設定：ポン・揺れ・マウス追従をやめて、置いたまま見せる */
@@ -1626,9 +1648,4 @@ body { font-size: 18px; line-height: 1.8; }
   .hero-sub { font-size: 23px; }
   .btn-quote { font-size: 20px; padding: 24px 30px 24px 38px; gap: 12px; }
   .btn-quote .quote-badge { font-size: 16px; }
-}
-/* PC中幅（〜1600px）：封筒とフォルダが端の素材に重ならないよう、少し内側・小さめに */
-@media (min-width: 751px) and (max-width: 1600px) {
-  .deco-hero-mail { width: 220px; left: calc(50% - 400px); top: 660px; }
-  .deco-hero-folder { width: 220px; left: calc(50% + 130px); top: 690px; }
 }

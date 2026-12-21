@@ -252,10 +252,21 @@
   if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); onScroll(); }).observe(screen);
 })();
 
-// ヒーローのアイコン：カーソルが近づいた素材だけが動く。素材ごとに動き方と速さを変える
+// アイコン素材（ページ全体）：カーソルが近づいた素材だけが動く。素材ごとに動き方と速さを変える
 //   shift＝カーソルから少し逃げるように位置がずれる／spin＝カーソルの側へ少し回る
 //   大きい素材はゆっくり小さく、小さい素材は少し速く大きめに。文字は動かさない
 // マウスがある端末だけ。動きを減らす設定のときは何もしない（スマホは今までどおり、ふわふわ揺れるだけ）
+// 下のセクションの素材：画面に入ったときにポンと出す
+(function () {
+  var els = document.querySelectorAll('.deco-s');
+  if (!els.length || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('deco-js');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
+
 (function () {
   var hero = document.querySelector('.hero');
   if (!hero || !window.matchMedia) return;
@@ -281,8 +292,8 @@
   };
 
   var items = [];
-  hero.querySelectorAll('.deco').forEach(function (el) {
-    var m = el.className.match(/deco-hero-(\w+)/);
+  document.querySelectorAll('.deco').forEach(function (el) {
+    var m = el.className.match(/deco-(?:hero|s)-(\w+)/);
     var c = m && CONF[m[1]];
     if (c) items.push({ el: el, mode: c[0], amp: c[1], k: c[2], R: c[3], cx: 0, cy: 0, x: 0, y: 0, a: 0, tx: 0, ty: 0, ta: 0 });
   });
@@ -328,10 +339,11 @@
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
-  hero.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; inside = true; kick(); });
-  hero.addEventListener('pointerleave', function () { inside = false; kick(); });
+  document.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; inside = true; kick(); });
+  document.documentElement.addEventListener('pointerleave', function () { inside = false; kick(); });
   window.addEventListener('scroll', function () { if (inside) kick(); }, { passive: true });
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
   measure();
 })();
