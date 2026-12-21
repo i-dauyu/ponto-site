@@ -1419,7 +1419,7 @@ body { font-size: 18px; line-height: 1.8; }
    - JSが動くときだけ html.lf-js を付け、250vh＋sticky にする
    ========================================================= */
 .laptop-feature {
-  --lf-w: min(1200px, 92vw, (100vh - 140px) * 1.688);
+  --lf-w: 100vw; /* PCは写真を画面いっぱいに広げる（上限なし）。スマホは下で140vw */
   position: relative;
   background-color: rgb(246, 201, 73);
   border-top: 2px solid var(--ink-black);
@@ -1431,7 +1431,7 @@ body { font-size: 18px; line-height: 1.8; }
   min-height: 100vh;
   padding: 80px 0 0;
   display: flex;
-  align-items: flex-end; /* 腕が写真の下端で途切れて見えないよう、写真の下端をセクションの下端に付ける */
+  align-items: flex-start; /* 写真の上端を画面の上端に合わせる（蓋の上は写真内の黄色が余白になる）。手元側は画面の下で切れてよい */
   justify-content: center;
 }
 
