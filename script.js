@@ -188,7 +188,6 @@
   var shot = document.getElementById('lfShot');
   var off = document.getElementById('lfOff');
   var glow = document.getElementById('lfGlow');
-  var wifi = section.querySelector('.deco-lf-wifi'); // 画面の角に置いた飾り：蓋が開いてから出す
 
   var travel = 0;
   var target = { enter: 0, p: 0 };
@@ -224,7 +223,6 @@
 
     // 3. 画面が点灯する（開いた写真と一緒に出し、黒いオーバーレイを 1→0）
     screen.style.opacity = o.toFixed(3);
-    if (wifi) wifi.style.opacity = o.toFixed(3);
     off.style.opacity = (1 - range(p, 0.34, 0.44)).toFixed(3);
     glow.style.opacity = (range(p, 0.36, 0.42) * (1 - range(p, 0.44, 0.54)) * 0.9).toFixed(3);
 

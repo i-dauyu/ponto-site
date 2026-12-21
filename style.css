@@ -1519,10 +1519,10 @@ body { font-size: 18px; line-height: 1.8; }
 }
 
 /* =========================================================
-   アイコン素材（飾り・alt空）
-   - 1画面に「大きい素材1つ＋小さい素材1〜2個」まで。大きい素材は端で切れる位置に置く
-   - 文字・料金・ボタンの上には重ねない。カードの中には入れず、入口と角だけ
-   - 境目にまたがせるため、ヒーローとフッターは横方向だけ切る（overflow-x: clip）
+   アイコン素材（飾り・alt空）：ヒーローだけに置く
+   - 大きい素材（ブラウザ）は右上の端で切れる位置、スマホは右下で青い帯にまたがせる
+   - 文字・ボタンの上には重ねない
+   - 帯にまたがせるため、ヒーローは横方向だけ切る（overflow-x: clip）
    ========================================================= */
 .deco {
   position: absolute;
@@ -1540,64 +1540,18 @@ body { font-size: 18px; line-height: 1.8; }
 .deco-hero-mouse { width: 44px; left: calc(50% + 132px); top: 596px; transform: rotate(-18deg); }
 .deco-hero-globe { width: 56px; left: 72px; bottom: 34px; transform: rotate(8deg); }
 
-/* できること（見出しの右上に、斜めに小さくなりながら） */
-.we-build-head { position: relative; }
-.deco-wb-check { width: 48px; left: 476px; top: 34px; transform: rotate(-8deg); }
-.deco-wb-shield { width: 36px; left: 540px; top: -6px; transform: rotate(6deg); }
-.deco-wb-wifi { width: 28px; left: 592px; top: -34px; transform: rotate(12deg); }
-
-/* パソコン演出（画面の右上の角にWi-Fi、ベースの右下の角にリンク） */
-.deco-lf-wifi { width: 72px; left: 77.5%; top: 11%; transform: translate(-50%, -50%) rotate(12deg); }
-.deco-lf-link { width: 56px; left: 83.8%; top: 84.7%; transform: translate(-50%, -50%) rotate(-10deg); }
-
-/* ponto.について（右の空きにコード、その左下にチェック） */
-.about-top { position: relative; }
-.deco-about-code { width: 160px; right: 90px; top: 150px; transform: rotate(-8deg); }
-.deco-about-check { width: 40px; right: 330px; top: 430px; transform: rotate(-12deg); }
-
-/* 制作例（最初のカードの右上の角に少し重ねる。横スクロールでもカードと一緒に動く） */
-.client-row-wrap { margin-top: -2px; padding-top: 34px; }
-.client-row { position: relative; }
-.deco-work-magnifier { width: 64px; left: 504px; top: -30px; transform: rotate(15deg); }
-
-/* 料金とながれ（おすすめ＝料金カードの上辺の右角にチェック、右の余白に盾） */
-.pricing-section { position: relative; }
-.deco-price-check { width: 56px; right: -30px; top: -30px; transform: rotate(-10deg); }
-.deco-pricing-shield { width: 64px; right: 22px; top: 120px; transform: rotate(8deg); }
+/* 料金カード内の相談ボタンを消したので、カードの高さは中身に合わせる */
 .plan-card { min-height: 0; }
 
 /* 料金を見たあとの「相談する」（1つだけ） */
 .pricing-cta { display: flex; justify-content: center; margin-top: 64px; }
 .btn-pricing-cta { background-color: var(--orange); color: var(--ink-black); font-size: 17px; line-height: 18px; padding: 24px 72px; }
 
-/* 最後の相談エリア（左端で切れるリンク、右端で切れる地球） */
-.site-footer { overflow: visible; overflow-x: clip; }
-.deco-footer-link { width: 120px; left: -40px; top: -52px; transform: rotate(-12deg); }
-.deco-footer-globe { width: 100px; right: -30px; top: 230px; transform: rotate(10deg); }
-
 @media (max-width: 750px) {
   .deco-hero-browser { width: 110px; right: -26px; top: 8px; }
   .deco-hero-phone { width: 64px; right: 34px; bottom: -26px; }
   .deco-hero-mouse { width: 32px; left: calc(50% + 125px); top: 500px; }
   .deco-hero-globe { width: 44px; left: 18px; bottom: 24px; }
-
-  .deco-wb-check { width: 36px; left: 232px; top: 30px; }
-  .deco-wb-shield { width: 28px; left: 280px; top: 4px; }
-  .deco-wb-wifi { width: 22px; left: 322px; top: -18px; }
-
-  .deco-lf-wifi { width: 56px; }
-  .deco-lf-link { width: 44px; }
-
-  .deco-about-code { width: 100px; right: -22px; top: 42px; }
-  .deco-about-check { width: 32px; right: 24px; top: 250px; }
-
-  .deco-work-magnifier { width: 48px; left: 276px; top: -22px; }
-
-  .deco-price-check { width: 44px; right: -14px; top: -22px; }
-  .deco-pricing-shield { width: 48px; right: 12px; top: 40px; }
   .pricing-cta { margin-top: 48px; }
   .btn-pricing-cta { width: 100%; }
-
-  .deco-footer-link { width: 80px; left: -22px; top: -34px; }
-  .deco-footer-globe { width: 72px; right: -20px; top: 190px; }
 }
