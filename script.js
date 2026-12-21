@@ -252,19 +252,86 @@
   if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); onScroll(); }).observe(screen);
 })();
 
-// ヒーローのアイコン：マウスの位置を -1〜1 で CSS 変数（--mx, --my）に渡す。動きは CSS の transition でなめらかにする
-// マウスがある端末だけ。動きを減らす設定のときは何もしない
+// ヒーローのアイコン：カーソルが近づいた素材だけが動く。素材ごとに動き方と速さを変える
+//   shift＝カーソルから少し逃げるように位置がずれる／spin＝カーソルの側へ少し回る
+//   大きい素材はゆっくり小さく、小さい素材は少し速く大きめに。文字は動かさない
+// マウスがある端末だけ。動きを減らす設定のときは何もしない（スマホは今までどおり、ふわふわ揺れるだけ）
 (function () {
   var hero = document.querySelector('.hero');
   if (!hero || !window.matchMedia) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  var x = 0, y = 0, raf = 0;
-  function apply() { raf = 0; hero.style.setProperty('--mx', x.toFixed(3)); hero.style.setProperty('--my', y.toFixed(3)); }
-  hero.addEventListener('pointermove', function (e) {
-    var r = hero.getBoundingClientRect();
-    x = ((e.clientX - r.left) / r.width) * 2 - 1;
-    y = ((e.clientY - r.top) / r.height) * 2 - 1;
-    if (!raf) raf = requestAnimationFrame(apply);
+
+  // [動き方, 量（px または 度）, 追いつく速さ（0〜1、小さいほどゆっくり）, 反応する距離（px）]
+  var CONF = {
+    browser:   ['shift', 10, 0.035, 460],
+    code:      ['spin',   5, 0.035, 440],
+    bell:      ['spin',   7, 0.03,  420],
+    bookmark:  ['shift',  8, 0.03,  420],
+    mail:      ['shift', 12, 0.03,  440],
+    folder:    ['spin',   4, 0.03,  440],
+    chat:      ['shift', 12, 0.035, 420],
+    phone:     ['shift', 10, 0.05,  400],
+    magnifier: ['spin',  10, 0.06,  380],
+    shield:    ['spin',   9, 0.07,  340],
+    globe:     ['spin',  24, 0.11,  300],
+    check:     ['spin',  20, 0.14,  260],
+    link:      ['spin',  22, 0.14,  260],
+    wifi:      ['shift', 16, 0.14,  260],
+    mouse:     ['shift', 16, 0.14,  260]
+  };
+
+  var items = [];
+  hero.querySelectorAll('.deco').forEach(function (el) {
+    var m = el.className.match(/deco-hero-(\w+)/);
+    var c = m && CONF[m[1]];
+    if (c) items.push({ el: el, mode: c[0], amp: c[1], k: c[2], R: c[3], cx: 0, cy: 0, x: 0, y: 0, a: 0, tx: 0, ty: 0, ta: 0 });
   });
-  hero.addEventListener('pointerleave', function () { x = 0; y = 0; if (!raf) raf = requestAnimationFrame(apply); });
+  if (!items.length) return;
+
+  // 素材の中心（ページ座標）。動かす前の位置で測る
+  function measure() {
+    items.forEach(function (it) {
+      var prev = it.el.style.transform;
+      it.el.style.transform = 'none';
+      var r = it.el.getBoundingClientRect();
+      it.el.style.transform = prev;
+      it.cx = r.left + r.width / 2 + window.scrollX;
+      it.cy = r.top + r.height / 2 + window.scrollY;
+    });
+  }
+
+  var px = 0, py = 0, inside = false, raf = 0;
+  function targets() {
+    items.forEach(function (it) {
+      it.tx = it.ty = it.ta = 0;
+      if (!inside) return;
+      var dx = px + window.scrollX - it.cx, dy = py + window.scrollY - it.cy;
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var f = Math.max(0, 1 - d / it.R);
+      f = f * f * (3 - 2 * f);
+      if (it.mode === 'shift') { it.tx = -dx / d * it.amp * f; it.ty = -dy / d * it.amp * f; }
+      else { it.ta = (dx < 0 ? -1 : 1) * it.amp * f; }
+    });
+  }
+  function frame() {
+    raf = 0;
+    targets();
+    var moving = false;
+    items.forEach(function (it) {
+      it.x += (it.tx - it.x) * it.k;
+      it.y += (it.ty - it.y) * it.k;
+      it.a += (it.ta - it.a) * it.k;
+      if (Math.abs(it.tx - it.x) > 0.05 || Math.abs(it.ty - it.y) > 0.05 || Math.abs(it.ta - it.a) > 0.05) moving = true;
+      it.el.style.transform = 'translate3d(' + it.x.toFixed(2) + 'px,' + it.y.toFixed(2) + 'px,0) rotate(' + it.a.toFixed(2) + 'deg)';
+    });
+    if (moving) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  hero.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; inside = true; kick(); });
+  hero.addEventListener('pointerleave', function () { inside = false; kick(); });
+  window.addEventListener('scroll', function () { if (inside) kick(); }, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  measure();
 })();

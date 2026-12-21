@@ -1523,8 +1523,8 @@ body { font-size: 18px; line-height: 1.8; }
    - 右：ブラウザ（右上・大・端で切れる）→ Wi-Fi → 盾 → リンク → スマホ（青い帯にまたがる）
    - 左：とげとげステッカー → コード（大・端で切れる）→ チェック → 虫めがね（帯にまたがる）→ 地球
    - マウスは相談ボタンの右下でボタンを指す。文字とボタンの周りは空ける
-   - 動き：読み込み時に順番にポンと出る → ふわふわ揺れる → PCではマウスの動きに少しついてくる
-     （回転は rotate、揺れは translate、マウス追従は transform と別々のプロパティで重ねる）
+   - 動き：読み込み時に順番にポンと出る → ふわふわ揺れる → PCではカーソルが近づいた素材だけ、素材ごとに別の動き
+     （回転は rotate、揺れは translate、カーソルへの反応は transform と別々のプロパティで重ねる）
    ========================================================= */
 .deco {
   position: absolute;
@@ -1540,8 +1540,7 @@ body { font-size: 18px; line-height: 1.8; }
   --fy: -8px; /* 揺れの高さ */
   --fr: 4deg; /* 揺れで足す傾き */
   rotate: var(--r);
-  transform: translate3d(calc(var(--mx, 0) * var(--d) * 1px), calc(var(--my, 0) * var(--d) * 1px), 0);
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* カーソルが近づいたときの動きは script.js が transform に入れる（素材ごとに別の動き） */
   animation:
     deco-pop 700ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 90ms + 350ms) both,
     deco-float var(--fd) ease-in-out calc(var(--i) * -0.73s) infinite;
@@ -1559,7 +1558,7 @@ body { font-size: 18px; line-height: 1.8; }
 .hero { overflow: visible; overflow-x: clip; }
 
 /* 右側 */
-.deco-hero-browser { width: 320px; right: -90px; top: 60px; --r: -6deg; --d: 26; --i: 0; --fd: 6s; }
+.deco-hero-browser { width: 280px; right: -80px; top: 100px; --r: -6deg; --d: 26; --i: 0; --fd: 6s; }
 .deco-hero-wifi { width: 40px; left: calc(50% + 430px); top: 330px; --r: 12deg; --d: -14; --i: 3; --fd: 4.2s; --fy: -10px; }
 .deco-hero-shield { width: 110px; right: 60px; top: 400px; --r: 8deg; --d: 18; --i: 5; --fd: 5.4s; }
 .deco-hero-link { width: 48px; left: calc(50% - 50px); top: 720px; --r: -12deg; --d: -12; --i: 7; --fd: 4.6s; }
@@ -1592,7 +1591,7 @@ body { font-size: 18px; line-height: 1.8; }
   .deco-hero-mail { width: 100px; left: 180px; top: 500px; z-index: 2; opacity: 0.75; filter: blur(5px); }
   .deco-hero-chat { width: 100px; left: -52px; right: auto; top: 382px; }
   .deco-hero-bookmark, .deco-hero-folder { display: none; }
-  .deco-hero-browser { width: 120px; right: -34px; top: 4px; }
+  .deco-hero-browser { width: 100px; right: -28px; top: 18px; }
   .deco-hero-wifi { width: 26px; left: 156px; top: 60px; }
   .deco-hero-shield { width: 70px; right: -24px; top: 262px; }
   .deco-hero-link { width: 36px; left: 196px; top: auto; bottom: 52px; }
