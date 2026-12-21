@@ -1430,3 +1430,6 @@ body { font-size: 18px; line-height: 1.8; }
   .site-header { height: 80px; }
   .wordmark-logo { height: 44px; }
 }
+
+/* ヒーロー：マウスが通った点が赤く灯る（BASEの販売サイトと同じ Pixel Trail） */
+.ptrail { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
