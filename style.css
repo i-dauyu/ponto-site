@@ -1561,15 +1561,15 @@ body { font-size: 18px; line-height: 1.8; }
 /* 右側 */
 .deco-hero-browser { width: 320px; right: -90px; top: 60px; --r: -6deg; --d: 26; --i: 0; --fd: 6s; }
 .deco-hero-wifi { width: 40px; left: calc(50% + 430px); top: 330px; --r: 12deg; --d: -14; --i: 3; --fd: 4.2s; --fy: -10px; }
-.deco-hero-shield { width: 130px; right: 70px; top: 420px; --r: 8deg; --d: 18; --i: 5; --fd: 5.4s; }
+.deco-hero-shield { width: 110px; right: 60px; top: 400px; --r: 8deg; --d: 18; --i: 5; --fd: 5.4s; }
 .deco-hero-link { width: 48px; left: calc(50% - 50px); top: 720px; --r: -12deg; --d: -12; --i: 7; --fd: 4.6s; }
-.deco-hero-phone { width: 150px; right: 190px; bottom: -70px; z-index: 30; --r: 10deg; --d: 16; --i: 8; --fd: 5.8s; --fy: -6px; }
-.deco-hero-mouse { width: 44px; left: calc(50% + 132px); top: 596px; --r: -18deg; --d: 8; --i: 9; --fd: 3.6s; --fy: -5px; --fr: -4deg; }
+.deco-hero-phone { width: 150px; right: 190px; bottom: -6px; z-index: 30; --r: 10deg; --d: 16; --i: 8; --fd: 5.8s; --fy: -6px; }
+.deco-hero-mouse { width: 44px; left: calc(50% + 170px); top: 560px; --r: -18deg; --d: 8; --i: 9; --fd: 3.6s; --fy: -5px; --fr: -4deg; }
 /* 左側 */
-.deco-hero-code { width: 260px; left: -80px; top: 430px; --r: -8deg; --d: 22; --i: 1; --fd: 6.4s; }
+.deco-hero-code { width: 260px; left: -80px; top: 330px; --r: -8deg; --d: 22; --i: 1; --fd: 6.4s; }
 .deco-hero-check { width: 36px; left: 330px; top: 600px; --r: -10deg; --d: -16; --i: 4; --fd: 4.4s; --fy: -10px; }
-.deco-hero-magnifier { width: 190px; left: 150px; bottom: -80px; z-index: 30; --r: 12deg; --d: 18; --i: 2; --fd: 5.2s; --fy: -6px; }
-.deco-hero-globe { width: 80px; left: 60px; top: 650px; --r: 8deg; --d: -10; --i: 6; --fd: 4.8s; --fr: -6deg; }
+.deco-hero-magnifier { width: 190px; left: 110px; bottom: 2px; z-index: 30; --r: 12deg; --d: 18; --i: 2; --fd: 5.2s; --fy: -6px; }
+.deco-hero-globe { width: 80px; left: 200px; top: 680px; --r: 8deg; --d: -10; --i: 6; --fd: 4.8s; --fr: -6deg; }
 
 /* 余白を埋める大きなぼかし素材（遠近感）
    - 奥（far）：少し小さめ・薄め・弱いぼかし、くっきりした素材より後ろ、マウスにはあまり動かない
@@ -1581,15 +1581,15 @@ body { font-size: 18px; line-height: 1.8; }
 .deco-blur--far { animation-name: deco-pop-far, deco-float; }
 
 .deco-hero-bell { width: 230px; left: calc(50% - 640px); top: -40px; --r: -14deg; --i: 2; }
-.deco-hero-bookmark { width: 220px; right: calc(50% - 560px); top: -80px; --r: 12deg; --i: 4; --fd: 9s; }
-.deco-hero-mail { width: 300px; left: calc(50% - 470px); top: 680px; --r: 10deg; --i: 6; --d: 52; }
-.deco-hero-folder { width: 340px; left: calc(50% + 40px); top: 660px; --r: -10deg; --i: 8; --fd: 9.5s; }
-.deco-hero-chat { width: 230px; right: -70px; top: 590px; --r: 14deg; --i: 5; --d: 36; --fd: 7s; }
+.deco-hero-bookmark { width: 190px; right: calc(50% - 540px); top: -70px; --r: 12deg; --i: 4; --fd: 9s; }
+.deco-hero-mail { width: 240px; left: calc(50% - 600px); top: 640px; --r: 10deg; --i: 6; --d: 52; }
+.deco-hero-folder { width: 260px; left: calc(50% + 200px); top: 660px; --r: -10deg; --i: 8; --fd: 9.5s; }
+.deco-hero-chat { width: 190px; left: -70px; right: auto; top: 580px; --r: 14deg; --i: 5; --d: 36; --fd: 7s; }
 
 @media (max-width: 750px) {
   .deco-blur--near { filter: blur(7px); }
   .deco-hero-bell { width: 130px; left: 104px; top: -46px; }
-  .deco-hero-mail { width: 120px; left: 150px; top: 508px; z-index: 2; opacity: 0.75; filter: blur(5px); }
+  .deco-hero-mail { width: 100px; left: 180px; top: 500px; z-index: 2; opacity: 0.75; filter: blur(5px); }
   .deco-hero-chat { width: 100px; left: -52px; right: auto; top: 382px; }
   .deco-hero-bookmark, .deco-hero-folder { display: none; }
   .deco-hero-browser { width: 120px; right: -34px; top: 4px; }
@@ -1599,9 +1599,9 @@ body { font-size: 18px; line-height: 1.8; }
   .deco-hero-phone { width: 76px; right: 22px; bottom: 0; }
   .deco-hero-mouse { width: 40px; left: calc(50% + 140px); top: 404px; }
   .deco-hero-code { width: 110px; left: -54px; top: 292px; }
-  .deco-hero-check { width: 28px; left: 34px; top: 520px; }
-  .deco-hero-magnifier { width: 96px; left: 76px; bottom: 0; }
-  .deco-hero-globe { width: 56px; left: 6px; top: 562px; bottom: auto; }
+  .deco-hero-check { width: 28px; left: 28px; top: 70px; }
+  .deco-hero-magnifier { width: 96px; left: 76px; bottom: 24px; }
+  .deco-hero-globe { width: 56px; left: 6px; top: 536px; bottom: auto; }
 }
 
 /* 動きを減らす設定：ポン・揺れ・マウス追従をやめて、置いたまま見せる */
@@ -1619,4 +1619,17 @@ body { font-size: 18px; line-height: 1.8; }
 @media (max-width: 750px) {
   .pricing-cta { margin-top: 48px; }
   .btn-pricing-cta { width: 100%; }
+}
+
+/* PC：文字のまとまりを少し上へ。料金文と相談ボタンを見出しに負けない大きさに */
+@media (min-width: 751px) {
+  .hero { padding-top: 125px; }
+  .hero-sub { font-size: 23px; }
+  .btn-quote { font-size: 20px; padding: 24px 30px 24px 38px; gap: 12px; }
+  .btn-quote .quote-badge { font-size: 16px; }
+}
+/* PC中幅（〜1600px）：封筒とフォルダが端の素材に重ならないよう、少し内側・小さめに */
+@media (min-width: 751px) and (max-width: 1600px) {
+  .deco-hero-mail { width: 220px; left: calc(50% - 400px); top: 660px; }
+  .deco-hero-folder { width: 220px; left: calc(50% + 130px); top: 690px; }
 }
