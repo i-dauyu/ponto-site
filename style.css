@@ -1589,19 +1589,19 @@ body { font-size: 18px; line-height: 1.8; }
 @media (max-width: 750px) {
   .deco-blur--near { filter: blur(7px); }
   .deco-hero-bell { width: 130px; left: 104px; top: -46px; }
-  .deco-hero-mail { width: 150px; left: 150px; top: 500px; z-index: 2; opacity: 0.75; filter: blur(5px); }
-  .deco-hero-chat { width: 120px; left: -50px; right: auto; top: 362px; }
+  .deco-hero-mail { width: 120px; left: 150px; top: 508px; z-index: 2; opacity: 0.75; filter: blur(5px); }
+  .deco-hero-chat { width: 100px; left: -52px; right: auto; top: 382px; }
   .deco-hero-bookmark, .deco-hero-folder { display: none; }
-  .deco-hero-browser { width: 150px; right: -46px; top: 0; }
+  .deco-hero-browser { width: 120px; right: -34px; top: 4px; }
   .deco-hero-wifi { width: 26px; left: 156px; top: 60px; }
   .deco-hero-shield { width: 70px; right: -24px; top: 262px; }
   .deco-hero-link { width: 36px; left: 196px; top: auto; bottom: 52px; }
-  .deco-hero-phone { width: 84px; right: 22px; bottom: -50px; }
-  .deco-hero-mouse { width: 32px; left: calc(50% + 100px); top: 478px; }
+  .deco-hero-phone { width: 76px; right: 22px; bottom: 0; }
+  .deco-hero-mouse { width: 40px; left: calc(50% + 140px); top: 404px; }
   .deco-hero-code { width: 110px; left: -54px; top: 292px; }
-  .deco-hero-check { width: 28px; left: 40px; top: 500px; }
-  .deco-hero-magnifier { width: 96px; left: 70px; bottom: -44px; }
-  .deco-hero-globe { width: 56px; left: 6px; top: auto; bottom: 30px; }
+  .deco-hero-check { width: 28px; left: 34px; top: 520px; }
+  .deco-hero-magnifier { width: 96px; left: 76px; bottom: 0; }
+  .deco-hero-globe { width: 56px; left: 6px; top: 562px; bottom: auto; }
 }
 
 /* 動きを減らす設定：ポン・揺れ・マウス追従をやめて、置いたまま見せる */
