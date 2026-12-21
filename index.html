@@ -12,6 +12,21 @@
 </head>
 <body>
 
+  <!-- メニュー：右上のタブを押すと、緑の画面が全面に開く -->
+  <button type="button" class="menu-tab" id="menuOpenBtn" aria-expanded="false" aria-controls="menuOverlay">メニュー</button>
+  <nav class="menu-overlay" id="menuOverlay" aria-label="メニュー" aria-hidden="true" inert>
+    <div class="menu-overlay-top">
+      <span class="menu-overlay-brand">ponto<span class="period-red">.</span></span>
+      <button type="button" class="menu-close-btn" id="menuCloseBtn">閉じる</button>
+    </div>
+    <ul class="menu-nav-list">
+      <li><a href="#services" class="menu-nav-link">できること</a></li>
+      <li><a href="#work" class="menu-nav-link">制作例</a></li>
+      <li><a href="#pricing" class="menu-nav-link">料金とながれ</a></li>
+      <li><a href="#contact" class="menu-nav-link">相談する</a></li>
+    </ul>
+  </nav>
+
   <!-- ヘッダー -->
   <header class="site-header">
     <a href="#top" class="wordmark" aria-label="ponto. ページの先頭へ"><img class="wordmark-logo" src="images/ponto_logo.svg" alt="ponto." width="268" height="88"></a>
@@ -282,6 +297,12 @@
 
     <div class="footer-tile-strip" aria-hidden="true"></div>
   </footer>
+
+  <!-- ピンクのタイルの下：緑地に大きい「ponto.」が2行並ぶ（スクロールで少しだけ左右に動く） -->
+  <div class="footer-wordmarks" id="footerWordmarks" aria-hidden="true">
+    <span class="footer-wm-line footer-wm-1">ponto<span class="period-red">.</span></span>
+    <span class="footer-wm-line footer-wm-2">ponto<span class="period-red">.</span></span>
+  </div>
 
   <script src="script.js"></script>
 </body>

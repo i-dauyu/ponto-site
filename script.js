@@ -347,3 +347,65 @@
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
   measure();
 })();
+
+// メニュー：タブで開く／閉じるボタン・リンク・Escで閉じる。開いている間は後ろをスクロールさせない
+(function () {
+  var openBtn = document.getElementById('menuOpenBtn');
+  var closeBtn = document.getElementById('menuCloseBtn');
+  var overlay = document.getElementById('menuOverlay');
+  if (!openBtn || !closeBtn || !overlay) return;
+  var links = overlay.querySelectorAll('.menu-nav-link');
+
+  function open() {
+    overlay.removeAttribute('inert');
+    overlay.setAttribute('aria-hidden', 'false');
+    overlay.classList.add('is-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('menu-open');
+    closeBtn.focus({ preventScroll: true });
+  }
+  function close(returnFocus) {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('inert', '');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('menu-open');
+    if (returnFocus) openBtn.focus({ preventScroll: true });
+  }
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', function () { close(true); });
+  links.forEach(function (a) { a.addEventListener('click', function () { close(false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (!overlay.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { close(true); return; }
+    // Tab はメニューの中だけを回る
+    if (e.key === 'Tab') {
+      var f = [closeBtn].concat(Array.prototype.slice.call(links));
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+})();
+
+// フッターの大きい「ponto.」：スクロールで少しだけ左右に動く（PC最大24px・スマホ最大10px。文字は欠けない）
+(function () {
+  var wm = document.getElementById('footerWordmarks');
+  if (!wm || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf = 0;
+  function update() {
+    raf = 0;
+    var r = wm.getBoundingClientRect();
+    var vh = window.innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;
+    var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    // 動く量は左右の余白より小さく（PC 24px／スマホ 10px）
+    var amp = window.innerWidth <= 750 ? 10 : 24;
+    var shift = (p - 0.5) * 2 * amp;
+    wm.style.setProperty('--wm-shift-1', shift.toFixed(1) + 'px');
+    wm.style.setProperty('--wm-shift-2', (-shift).toFixed(1) + 'px');
+  }
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
