@@ -188,8 +188,7 @@
   var shot = document.getElementById('lfShot');
   var off = document.getElementById('lfOff');
   var glow = document.getElementById('lfGlow');
-  var steps = Array.prototype.slice.call(section.querySelectorAll('.lf-step'));
-  var bars = steps.map(function (s) { return s.querySelector('.lf-step-bar'); });
+  var wifi = section.querySelector('.deco-lf-wifi'); // 画面の角に置いた飾り：蓋が開いてから出す
 
   var travel = 0;
   var target = { enter: 0, p: 0 };
@@ -225,20 +224,12 @@
 
     // 3. 画面が点灯する（開いた写真と一緒に出し、黒いオーバーレイを 1→0）
     screen.style.opacity = o.toFixed(3);
+    if (wifi) wifi.style.opacity = o.toFixed(3);
     off.style.opacity = (1 - range(p, 0.34, 0.44)).toFixed(3);
     glow.style.opacity = (range(p, 0.36, 0.42) * (1 - range(p, 0.44, 0.54)) * 0.9).toFixed(3);
 
     // 4. 画面の中で縦長スクリーンショットがスクロールする
     shot.style.transform = 'translate3d(0,' + (-ease(range(p, 0.48, 0.95)) * travel).toFixed(1) + 'px,0)';
-
-    // 説明文：01 → 02 → 03 の順に強調
-    var c = range(p, 0.08, 0.92) * 2;
-    steps.forEach(function (el, i) {
-      var level = clamp(1 - Math.abs(c - i) * 1.4);
-      el.style.opacity = ((0.28 + 0.72 * level) * clamp(cur.enter * 1.5)).toFixed(3);
-      el.style.transform = 'translate3d(0,' + ((1 - level) * 10).toFixed(1) + 'px,0)';
-      if (bars[i]) { bars[i].style.transform = 'scaleX(' + level.toFixed(3) + ')'; bars[i].style.opacity = level.toFixed(3); }
-    });
   }
 
   function tick() {

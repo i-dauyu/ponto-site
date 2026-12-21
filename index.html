@@ -38,64 +38,11 @@
         </svg>
       </div>
 
-      <!-- 黒い稲妻のステッカー -->
-      <div class="sticker sticker-lightning hero-stamp" aria-hidden="true">
-        <svg viewBox="0 0 140 140" width="100%" height="100%" fill="none">
-          <path d="M70 6 C80 6 84 18 94 14 C104 10 112 20 116 30 C126 30 132 42 128 52 C138 60 136 74 128 82 C134 92 126 106 116 108 C114 118 102 128 92 124 C84 134 70 136 62 126 C52 134 38 128 34 118 C22 118 14 106 18 96 C8 88 8 74 16 66 C10 56 16 42 26 38 C26 28 38 18 48 22 C54 12 62 6 70 6 Z" fill="#000000"/>
-          <path d="M76 34 L48 76 L68 76 L62 108 L94 64 L74 64 Z" fill="#ffffff"/>
-        </svg>
-      </div>
-
-      <!-- 半円と地球のステッカー -->
-      <div class="sticker sticker-globe hero-stamp" aria-hidden="true">
-        <svg viewBox="0 0 210 175" width="100%" height="100%" fill="none">
-          <g transform="rotate(-20 55 55)">
-            <path d="M22 18 A36 36 0 0 1 22 90 Z" fill="#3cb46e" stroke="#000000" stroke-width="2.5"/>
-            <path d="M56 18 A36 36 0 0 1 56 90 Z" fill="#3cb46e" stroke="#000000" stroke-width="2.5"/>
-          </g>
-          <circle cx="128" cy="100" r="68" fill="#f08a4b" stroke="#000000" stroke-width="3"/>
-          <circle cx="128" cy="100" r="46" fill="none" stroke="#000000" stroke-width="2.5"/>
-          <ellipse cx="128" cy="100" rx="22" ry="46" fill="none" stroke="#000000" stroke-width="2.5"/>
-          <line x1="82" y1="100" x2="174" y2="100" stroke="#000000" stroke-width="2.5"/>
-          <path d="M90 78 Q128 88 166 78" fill="none" stroke="#000000" stroke-width="2.5"/>
-          <path d="M90 122 Q128 112 166 122" fill="none" stroke="#000000" stroke-width="2.5"/>
-        </svg>
-      </div>
-
-      <!-- 黄色の矢印 -->
-      <div class="sticker sticker-pointer hero-stamp" aria-hidden="true">
-        <svg viewBox="0 0 42 42" width="100%" height="100%" fill="none">
-          <path d="M6 5 L36 18 L22 22 L17 36 Z" fill="#f8d548" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-      </div>
-
-      <!-- 札：自分で更新 -->
-      <div class="name-tag tag-update hero-stamp" aria-hidden="true">
-        <div class="tag-avatar">
-          <svg viewBox="0 0 48 48" width="100%" height="100%" fill="none">
-            <path d="M14 34 L16 27 L30 13 L35 18 L21 32 Z" fill="#f8d548" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M14 34 L21 32" stroke="#000" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <div class="tag-strip">自分で更新</div>
-      </div>
-
-      <!-- 札：サポート ＋ 3ヶ月無料のリボン -->
-      <div class="tag-support-wrap hero-stamp" aria-hidden="true">
-        <svg class="support-starburst" viewBox="0 0 36 36" fill="none">
-          <path d="M18 2 L21 13 L32 10 L24 18 L32 26 L21 23 L18 34 L15 23 L4 26 L12 18 L4 10 L15 13 Z" fill="#0064a5" stroke="#000000" stroke-width="1.5"/>
-        </svg>
-        <div class="tag-support">
-          <div class="tag-avatar">
-            <svg viewBox="0 0 48 48" width="100%" height="100%" fill="none">
-              <path d="M11 14 H37 V30 H22 L15 36 V30 H11 Z" fill="#ffffff" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-              <circle cx="18" cy="22" r="2" fill="#000"/><circle cx="24" cy="22" r="2" fill="#000"/><circle cx="30" cy="22" r="2" fill="#000"/>
-            </svg>
-          </div>
-          <div class="tag-strip">サポート</div>
-        </div>
-        <div class="free-ribbon">3ヶ月無料</div>
-      </div>
+      <!-- アイコン素材（飾り）：右上に大きいブラウザ → 右下で帯にまたがるスマホ。ボタンの右下にマウス、左下に地球 -->
+      <img class="deco deco-hero-browser" src="images/icons/icon-browser.png" alt="" width="440" height="380">
+      <img class="deco deco-hero-phone" src="images/icons/icon-phone.png" alt="" width="136" height="240">
+      <img class="deco deco-hero-mouse" src="images/icons/icon-mouse.png" alt="" width="148" height="240">
+      <img class="deco deco-hero-globe" src="images/icons/icon-globe.png" alt="" width="440" height="440">
 
       <!-- 大見出し -->
       <h1 class="hero-headline">
@@ -157,7 +104,10 @@
     <!-- できること -->
     <section class="we-build" id="services">
       <div class="we-build-grid">
-        <div>
+        <div class="we-build-head">
+          <img class="deco deco-wb-check" src="images/icons/icon-check.png" alt="" width="240" height="240">
+          <img class="deco deco-wb-shield" src="images/icons/icon-shield.png" alt="" width="205" height="240">
+          <img class="deco deco-wb-wifi" src="images/icons/icon-wifi.png" alt="" width="240" height="176">
           <h2 class="we-build-heading" id="weBuildHeading">
             <span class="mask-line"><span>できる</span></span>
             <span class="mask-line"><span>こと</span></span>
@@ -175,36 +125,15 @@
       </div>
     </section>
 
-    <!-- パソコンの演出：閉じた写真 → 半開き → 開いた写真、画面が点いて制作例がスクロールする -->
+    <!-- パソコンの演出：閉じた写真 → 半開き → 開いた写真、画面が点いて制作例がスクロールする（説明文は置かず、パソコンの動きだけ見せる） -->
     <section class="laptop-feature" id="laptopFeature" aria-label="制作例を画面で見る">
       <div class="lf-sticky">
-        <ol class="lf-steps">
-          <li class="lf-step lf-step--1">
-            <span class="lf-step-num">01</span>
-            <span class="lf-step-label">制作</span>
-            <span class="lf-step-title">ホームページ制作</span>
-            <span class="lf-step-bar" aria-hidden="true"></span>
-          </li>
-          <li class="lf-step lf-step--2">
-            <span class="lf-step-num">02</span>
-            <span class="lf-step-label">自分で更新</span>
-            <span class="lf-step-title">自分で更新できる仕組み</span>
-            <span class="lf-step-bar" aria-hidden="true"></span>
-          </li>
-          <li class="lf-step lf-step--3">
-            <span class="lf-step-num">03</span>
-            <span class="lf-step-label">サポート</span>
-            <span class="lf-step-title">困ったときのサポート</span>
-            <span class="lf-step-bar" aria-hidden="true"></span>
-          </li>
-        </ol>
-
-        <div class="lf-stage">
-          <!-- 写真と同じ比率（1536:811）の箱。画面オーバーレイは % で画面の四隅に合わせる -->
-          <div class="lf-frame" id="lfFrame">
-            <img class="lf-photo lf-photo--closed" id="lfClosed" src="images/ponto-laptop-closed-yellow.jpg" alt="" width="1536" height="811" aria-hidden="true">
-            <img class="lf-photo lf-photo--half" id="lfHalf" src="images/ponto-laptop-half-yellow.jpg" alt="" width="1536" height="811" aria-hidden="true">
-            <img class="lf-photo lf-photo--open" id="lfOpen" src="images/laptop.jpg" alt="手のひらに乗せたノートパソコン。画面に内藤友美さんのホームページが表示されている" width="1536" height="811">
+        <!-- 写真と同じ比率（1536:910）の箱。画面オーバーレイは % で画面の四隅に合わせる -->
+        <div class="lf-stage" id="lfFrame">
+          <div class="lf-frame">
+            <img class="lf-photo lf-photo--closed" id="lfClosed" src="images/ponto-laptop-closed-yellow-large.jpg" alt="" width="1536" height="910" aria-hidden="true">
+            <img class="lf-photo lf-photo--half" id="lfHalf" src="images/ponto-laptop-half-yellow-large.jpg" alt="" width="1536" height="910" aria-hidden="true">
+            <img class="lf-photo lf-photo--open" id="lfOpen" src="images/laptop.jpg" alt="手のひらに乗せたノートパソコン。画面に内藤友美さんのホームページが表示されている" width="1536" height="910">
             <div class="lf-screen" id="lfScreen">
               <!-- 画面の中身：縦長スクリーンショット（差し替えるときは src を変える） -->
               <img class="lf-shot" id="lfShot" src="images/works/naito-long.jpg" alt="" width="720" height="3500" aria-hidden="true">
@@ -212,7 +141,8 @@
               <span class="lf-screen-glow" id="lfGlow" aria-hidden="true"></span>
             </div>
           </div>
-          <p class="lf-caption">内藤友美さんのホームページ</p>
+          <img class="deco deco-lf-wifi" src="images/icons/icon-wifi.png" alt="" width="240" height="176">
+          <img class="deco deco-lf-link" src="images/icons/icon-link.png" alt="" width="440" height="440">
         </div>
       </div>
     </section>
@@ -220,14 +150,13 @@
     <!-- ponto.について ＋ 制作例 -->
     <section class="about-section" id="about">
       <div class="about-top">
+        <img class="deco deco-about-code" src="images/icons/icon-code.png" alt="" width="440" height="303">
+        <img class="deco deco-about-check" src="images/icons/icon-check.png" alt="" width="240" height="240">
         <span class="about-label">ponto<span class="period-red">.</span>について</span>
         <h2 class="about-headline">
           <span class="about-line-1">ponto<span class="period-red">.</span>は、</span>
           <span class="about-line-2">自分で更新できる<br>ホームページを<br>つくるスタジオです。</span>
         </h2>
-        <div class="about-btn-wrap">
-          <a href="#contact" class="btn-hard btn-about">相談する</a>
-        </div>
       </div>
 
       <div class="work-head" id="work">
@@ -235,6 +164,7 @@
       </div>
       <div class="client-row-wrap">
         <div class="client-row">
+          <img class="deco deco-work-magnifier" src="images/icons/icon-magnifier.png" alt="" width="240" height="240">
           <!-- 制作例：GitHub（i-dauyu）で公開中のサイト -->
           <a href="https://i-dauyu.github.io/naito-sample/" class="client-card client-card--featured client-card--shot" target="_blank" rel="noopener">
             <span class="client-shot"><img src="images/works/naito.jpg" alt="内藤友美さんのホームページのトップ画面" width="1200" height="750" loading="lazy"></span>
@@ -270,10 +200,12 @@
 
     <!-- 料金とながれ -->
     <section class="pricing-section" id="pricing">
+      <img class="deco deco-pricing-shield" src="images/icons/icon-shield.png" alt="" width="205" height="240">
       <h2 class="pricing-heading">料金とながれ</h2>
 
       <div class="pricing-grid" id="pricingGrid">
         <article class="plan-card plan-card--price pre-reveal">
+          <img class="deco deco-price-check" src="images/icons/icon-check.png" alt="" width="240" height="240">
           <svg class="plan-rocket" viewBox="0 0 38 38" fill="#000000" aria-hidden="true">
             <rect x="16" y="4" width="6" height="6"/>
             <rect x="12" y="10" width="14" height="12"/>
@@ -291,7 +223,6 @@
             <li>最初の3ヶ月　無料</li>
             <li>契約期間　2年</li>
           </ul>
-          <a href="#contact" class="btn-hard btn-plan">相談する</a>
         </article>
 
         <article class="plan-card plan-card--flow pre-reveal">
@@ -303,7 +234,6 @@
             <li>制作</li>
             <li>公開</li>
           </ol>
-          <a href="#contact" class="btn-hard btn-plan">相談する</a>
         </article>
 
         <article class="plan-card plan-card--contract pre-reveal">
@@ -314,14 +244,19 @@
             <li>契約が終わると、ホームページは表示されなくなります。</li>
             <li>更新すれば、そのまま続けて使えます。</li>
           </ul>
-          <a href="#contact" class="btn-hard btn-plan">相談する</a>
         </article>
+      </div>
+
+      <div class="pricing-cta">
+        <a href="#contact" class="btn-hard btn-pricing-cta">相談する</a>
       </div>
     </section>
   </main>
 
   <!-- フッター（相談の入口） -->
   <footer class="site-footer" id="contact">
+    <img class="deco deco-footer-link" src="images/icons/icon-link.png" alt="" width="440" height="440">
+    <img class="deco deco-footer-globe" src="images/icons/icon-globe.png" alt="" width="440" height="440">
     <div class="footer-inner">
       <div class="footer-top">
         <div>
