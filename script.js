@@ -174,3 +174,81 @@
   window.addEventListener('resize', re);
   if ('ResizeObserver' in window) new ResizeObserver(re).observe(hero);
 })();
+
+// ノートPCの演出：スクロール量に合わせて、入ってくる → 蓋が開く → 画面が点く → 画面の中がスクロール
+// transform と opacity だけを書きかえる。動きを減らす設定のときは何もしない（開いた状態で静止）
+(function () {
+  var section = document.getElementById('pcShow');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!section || reduced) return;
+
+  document.documentElement.classList.add('pc-js');
+
+  var pc = document.getElementById('pcBody');
+  var lid = document.getElementById('pcLid');
+  var shot = document.getElementById('pcShot');
+  var off = document.getElementById('pcScreenOff');
+  var glow = document.getElementById('pcGlow');
+  var screen = shot.parentElement;
+  var steps = Array.prototype.slice.call(section.querySelectorAll('.pc-step'));
+  var bars = steps.map(function (s) { return s.querySelector('.pc-step-bar'); });
+
+  var CLOSED = -88, OPEN = -6; // 蓋の角度（度）
+  var travel = 0;              // 画面の中でスクショが動ける量（px）
+  var ticking = false;
+
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function measure() {
+    travel = Math.max(0, shot.offsetHeight - screen.clientHeight);
+  }
+
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    var r = section.getBoundingClientRect();
+    var enter = clamp((vh - r.top) / vh);                    // 下から入ってくる
+    var p = clamp(-r.top / Math.max(1, r.height - vh));      // 固定中の進み具合
+
+    // 1. 閉じたPCが下から入ってくる
+    var e = ease(enter);
+    pc.style.transform = 'translate3d(0,' + ((1 - e) * vh * 0.35).toFixed(1) + 'px,0)';
+    pc.style.opacity = clamp(enter * 1.8).toFixed(3);
+
+    // 2. 蓋がヒンジを軸に開く
+    var o = ease(clamp(p / 0.32));
+    lid.style.transform = 'rotateX(' + (CLOSED + (OPEN - CLOSED) * o).toFixed(2) + 'deg)';
+
+    // 3. 画面が点灯する
+    off.style.opacity = (1 - clamp((p - 0.26) / 0.12)).toFixed(3);
+    glow.style.opacity = (clamp((p - 0.28) / 0.08) * (1 - clamp((p - 0.4) / 0.12)) * 0.9).toFixed(3);
+
+    // 4. 画面の中で縦長スクリーンショットがスクロールする
+    var s = ease(clamp((p - 0.44) / 0.5));
+    shot.style.transform = 'translate3d(0,' + (-s * travel).toFixed(1) + 'px,0)';
+
+    // 説明文：01 → 02 → 03 の順に強調
+    var c = clamp((p - 0.08) / 0.84) * 2;
+    steps.forEach(function (el, i) {
+      var level = clamp(1 - Math.abs(c - i) * 1.4);
+      el.style.opacity = ((0.28 + 0.72 * level) * clamp(enter * 1.5)).toFixed(3);
+      el.style.transform = 'translate3d(0,' + ((1 - level) * 10).toFixed(1) + 'px,0)';
+      if (bars[i]) {
+        bars[i].style.transform = 'scaleX(' + level.toFixed(3) + ')';
+        bars[i].style.opacity = level.toFixed(3);
+      }
+    });
+  }
+
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+
+  measure();
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); onScroll(); });
+  if (shot.complete) measure(); else shot.addEventListener('load', function () { measure(); update(); });
+  if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); onScroll(); }).observe(screen);
+})();

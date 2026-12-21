@@ -175,9 +175,54 @@
       </div>
     </section>
 
-    <!-- 写真 -->
-    <section class="laptop-feature pre-reveal" id="laptopFeature" aria-label="ホームページのイメージ">
-      <img src="images/laptop.jpg" alt="手のひらに乗せたノートパソコン。画面にホームページが表示されている" width="1536" height="811">
+    <!-- ノートPCの演出：スクロールで蓋が開き、画面の中で制作例がスクロールする -->
+    <section class="pc-show" id="pcShow" aria-label="制作例を画面で見る">
+      <div class="pc-sticky">
+        <ol class="pc-steps">
+          <li class="pc-step pc-step--1" data-step="0">
+            <span class="pc-step-num">01</span>
+            <span class="pc-step-label">制作</span>
+            <span class="pc-step-title">ホームページ制作</span>
+            <span class="pc-step-bar" aria-hidden="true"></span>
+          </li>
+          <li class="pc-step pc-step--2" data-step="1">
+            <span class="pc-step-num">02</span>
+            <span class="pc-step-label">自分で更新</span>
+            <span class="pc-step-title">自分で更新できる仕組み</span>
+            <span class="pc-step-bar" aria-hidden="true"></span>
+          </li>
+          <li class="pc-step pc-step--3" data-step="2">
+            <span class="pc-step-num">03</span>
+            <span class="pc-step-label">サポート</span>
+            <span class="pc-step-title">困ったときのサポート</span>
+            <span class="pc-step-bar" aria-hidden="true"></span>
+          </li>
+        </ol>
+
+        <div class="pc-stage">
+          <div class="pc" id="pcBody">
+            <!-- 蓋：枠＋画面（裏側は閉じたときに見える面） -->
+            <div class="pc-lid" id="pcLid">
+              <div class="pc-lid-front">
+                <span class="pc-cam" aria-hidden="true"></span>
+                <div class="pc-screen">
+                  <!-- 画面の中身：縦長スクリーンショット（差し替えるときは src を変える） -->
+                  <img class="pc-shot" id="pcShot" src="images/works/naito-long.jpg" alt="内藤友美さんのホームページを上から下まで写した画面" width="720" height="3500" loading="lazy">
+                  <span class="pc-screen-off" id="pcScreenOff" aria-hidden="true"></span>
+                  <span class="pc-screen-glow" id="pcGlow" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="pc-lid-back" aria-hidden="true"><span class="pc-lid-dot"></span></div>
+            </div>
+            <!-- ベース：台形＋トラックパッド -->
+            <div class="pc-base" aria-hidden="true">
+              <span class="pc-base-top"></span>
+              <span class="pc-trackpad"></span>
+            </div>
+          </div>
+          <p class="pc-caption">内藤友美さんのホームページ</p>
+        </div>
+      </div>
     </section>
 
     <!-- ponto.について ＋ 制作例 -->

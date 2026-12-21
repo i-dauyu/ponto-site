@@ -1433,3 +1433,278 @@ body { font-size: 18px; line-height: 1.8; }
 
 /* ヒーロー：マウスが通った点が赤く灯る（BASEの販売サイトと同じ Pixel Trail） */
 .ptrail { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+/* =========================================================
+   ノートPCの演出（「できること」と「ponto.について」の間）
+   - 初期状態（JSなし／動きを減らす設定）は、蓋が開いた静止表示
+   - JSが動くときだけ html.pc-js を付け、300vh＋sticky にする
+   ========================================================= */
+.pc-show {
+  --pc-w: min(640px, 46vw, (100vh - 220px) * 1.3);
+  position: relative;
+  background-color: var(--bg-paper);
+  border-top: 2px solid var(--ink-black);
+  border-bottom: 2px solid var(--ink-black);
+  overflow: clip;
+}
+
+.pc-sticky {
+  min-height: 100vh;
+  padding: 96px 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: repeat(3, auto);
+  align-content: center;
+  align-items: center;
+  column-gap: 48px;
+  row-gap: 40px;
+}
+
+/* 説明文：01 左上 → 02 右中 → 03 左下 */
+.pc-steps { display: contents; list-style: none; }
+.pc-step { display: flex; flex-direction: column; gap: 6px; max-width: 300px; }
+.pc-step--1 { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; align-items: flex-end; }
+.pc-step--2 { grid-column: 3; grid-row: 2; justify-self: start; }
+.pc-step--3 { grid-column: 1; grid-row: 3; justify-self: end; text-align: right; align-items: flex-end; }
+
+.pc-step-num {
+  font-family: 'Anton', sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  padding: 6px 12px;
+  border: 2px solid var(--ink-black);
+  border-radius: 20px;
+}
+.pc-step--1 .pc-step-num { background-color: var(--sky); }
+.pc-step--2 .pc-step-num { background-color: var(--yellow); }
+.pc-step--3 .pc-step-num { background-color: var(--pink); }
+
+.pc-step-label {
+  font-family: var(--font-jp-display);
+  font-size: clamp(28px, 2.8vw, 44px);
+  line-height: 1.25;
+}
+.pc-step-title { font-size: 17px; font-weight: 700; }
+.pc-step-bar {
+  display: block;
+  width: 72px;
+  height: 6px;
+  border-radius: 3px;
+  margin-top: 6px;
+  transform-origin: left center;
+}
+.pc-step--1 .pc-step-bar, .pc-step--3 .pc-step-bar { transform-origin: right center; }
+.pc-step--1 .pc-step-bar { background-color: var(--violet); }
+.pc-step--2 .pc-step-bar { background-color: var(--orange); }
+.pc-step--3 .pc-step-bar { background-color: var(--green); }
+
+.pc-stage {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- 本体（CSSで描く） ---------- */
+.pc {
+  position: relative;
+  width: var(--pc-w);
+  /* 目線を少し上に置き、ベースが台形に見えるようにする */
+  perspective: 2600px;
+  perspective-origin: 50% 35%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.pc-lid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-6deg); /* 開いた状態（少しだけ奥へ倒す） */
+  will-change: transform;
+}
+
+.pc-lid-front,
+.pc-lid-back {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink-black);
+  border-radius: 18px 18px 6px 6px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pc-lid-front {
+  background-color: #1c1c1c;
+  padding: 4.2% 3.4% 5%;
+}
+
+.pc-cam {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background-color: #444;
+}
+
+.pc-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.pc-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+}
+
+.pc-screen-off {
+  position: absolute;
+  inset: 0;
+  background-color: #0e0e0e;
+  opacity: 0; /* JSなしでは点灯済み */
+}
+
+.pc-screen-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* 蓋の裏（閉じているときに上から見える面） */
+.pc-lid-back {
+  background-color: var(--violet);
+  transform: rotateX(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pc-lid-dot {
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--coral);
+  border: 2px solid var(--ink-black);
+}
+
+/* ベース：台形＋トラックパッド面 */
+.pc-base {
+  position: relative;
+  z-index: 1;
+  width: 112%;
+  margin-left: -6%;
+  height: calc(var(--pc-w) * 0.06);
+  margin-top: -2px;
+}
+.pc-base-top {
+  position: absolute;
+  inset: 0;
+  background-color: #e6dfcb;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+}
+.pc-base-top::after {
+  /* 前のふち */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 30%;
+  background-color: #c9c0a6;
+}
+.pc-base::before {
+  /* 台形の外枠（2pxの黒い線を台形に沿わせる） */
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background-color: var(--ink-black);
+  clip-path: polygon(calc(4% - 1px) 0, calc(96% + 1px) 0, 100% 100%, 0 100%);
+  z-index: -1;
+}
+.pc-trackpad {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  width: 18%;
+  height: 46%;
+  transform: translateX(-50%);
+  background-color: #f4efe0;
+  border: 2px solid var(--ink-black);
+  border-radius: 4px;
+}
+
+.pc-caption {
+  margin-top: 28px;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border: 2px solid var(--ink-black);
+  border-radius: 20px;
+  background-color: var(--white, #fff);
+}
+
+/* ---------- JSで動かすとき ---------- */
+.pc-js .pc-show { height: 300vh; }
+.pc-js .pc-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 0;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* ---------- スマホ：説明文はPCの下に積む ---------- */
+@media (max-width: 750px) {
+  .pc-show { --pc-w: min(84vw, 360px); }
+  .pc { perspective: 1100px; }
+  .pc-sticky {
+    padding: 64px 20px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: 14px;
+    justify-items: center;
+  }
+  .pc-stage { grid-column: 1; grid-row: 1; margin-bottom: 12px; }
+  .pc-caption { margin-top: 18px; font-size: 13px; }
+  .pc-step,
+  .pc-step--1,
+  .pc-step--3 {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+    max-width: none;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 12px;
+  }
+  .pc-step-label { font-size: 22px; }
+  .pc-step-title { font-size: 14px; margin-left: auto; }
+  .pc-step-bar { display: none; }
+  .pc-js .pc-show { height: 200vh; }
+  .pc-js .pc-sticky { height: 100svh; padding-top: 24px; padding-bottom: 24px; }
+}
+
+@media (max-width: 380px) {
+  .pc-step-title { display: none; }
+}
+
+/* ---------- 動きを減らす設定：固定と長いスクロールをやめ、開いた状態で止める ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pc-js .pc-show { height: auto; }
+  .pc-js .pc-sticky { position: static; height: auto; min-height: 0; }
+}
