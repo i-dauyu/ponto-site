@@ -1559,29 +1559,29 @@ body { font-size: 18px; line-height: 1.8; }
 .hero { overflow: visible; overflow-x: clip; }
 
 /* 右側 */
-.deco-hero-browser { width: 210px; right: -44px; top: 104px; --r: -6deg; --d: 26; --i: 0; --fd: 6s; }
-.deco-hero-wifi { width: 64px; right: 250px; top: 300px; --r: 12deg; --d: -14; --i: 3; --fd: 4.2s; --fy: -10px; }
-.deco-hero-shield { width: 92px; right: 96px; top: 400px; --r: 8deg; --d: 18; --i: 5; --fd: 5.4s; }
-.deco-hero-link { width: 72px; right: 470px; bottom: 70px; --r: -12deg; --d: -12; --i: 7; --fd: 4.6s; }
-.deco-hero-phone { width: 100px; right: 210px; bottom: -40px; z-index: 30; --r: 10deg; --d: 16; --i: 8; --fd: 5.8s; --fy: -6px; }
+.deco-hero-browser { width: 320px; right: -90px; top: 60px; --r: -6deg; --d: 26; --i: 0; --fd: 6s; }
+.deco-hero-wifi { width: 40px; left: calc(50% + 430px); top: 330px; --r: 12deg; --d: -14; --i: 3; --fd: 4.2s; --fy: -10px; }
+.deco-hero-shield { width: 130px; right: 70px; top: 420px; --r: 8deg; --d: 18; --i: 5; --fd: 5.4s; }
+.deco-hero-link { width: 48px; right: 560px; bottom: 120px; --r: -12deg; --d: -12; --i: 7; --fd: 4.6s; }
+.deco-hero-phone { width: 150px; right: 190px; bottom: -70px; z-index: 30; --r: 10deg; --d: 16; --i: 8; --fd: 5.8s; --fy: -6px; }
 .deco-hero-mouse { width: 44px; left: calc(50% + 132px); top: 596px; --r: -18deg; --d: 8; --i: 9; --fd: 3.6s; --fy: -5px; --fr: -4deg; }
 /* 左側 */
-.deco-hero-code { width: 150px; left: -30px; top: 420px; --r: -8deg; --d: 22; --i: 1; --fd: 6.4s; }
-.deco-hero-check { width: 54px; left: 300px; top: 560px; --r: -10deg; --d: -16; --i: 4; --fd: 4.4s; --fy: -10px; }
-.deco-hero-magnifier { width: 110px; left: 170px; bottom: -48px; z-index: 30; --r: 12deg; --d: 18; --i: 2; --fd: 5.2s; --fy: -6px; }
-.deco-hero-globe { width: 56px; left: 420px; bottom: 70px; --r: 8deg; --d: -10; --i: 6; --fd: 4.8s; --fr: -6deg; }
+.deco-hero-code { width: 260px; left: -80px; top: 430px; --r: -8deg; --d: 22; --i: 1; --fd: 6.4s; }
+.deco-hero-check { width: 36px; left: 330px; top: 600px; --r: -10deg; --d: -16; --i: 4; --fd: 4.4s; --fy: -10px; }
+.deco-hero-magnifier { width: 190px; left: 150px; bottom: -80px; z-index: 30; --r: 12deg; --d: 18; --i: 2; --fd: 5.2s; --fy: -6px; }
+.deco-hero-globe { width: 80px; left: 440px; bottom: 110px; --r: 8deg; --d: -10; --i: 6; --fd: 4.8s; --fr: -6deg; }
 
 @media (max-width: 750px) {
-  .deco-hero-browser { width: 110px; right: -26px; top: 8px; }
-  .deco-hero-wifi { width: 36px; right: auto; left: 150px; top: 44px; }
-  .deco-hero-shield { width: 54px; right: -16px; top: 268px; }
-  .deco-hero-link { width: 46px; right: auto; left: 176px; bottom: 44px; }
-  .deco-hero-phone { width: 64px; right: 34px; bottom: -26px; }
-  .deco-hero-mouse { width: 32px; left: calc(50% + 125px); top: 500px; }
-  .deco-hero-code { width: 72px; left: -26px; top: 300px; }
-  .deco-hero-check { width: 40px; left: 34px; top: 496px; }
-  .deco-hero-magnifier { width: 64px; left: 92px; bottom: -30px; }
-  .deco-hero-globe { width: 44px; left: 18px; bottom: 24px; }
+  .deco-hero-browser { width: 150px; right: -46px; top: 0; }
+  .deco-hero-wifi { width: 26px; left: 156px; top: 60px; }
+  .deco-hero-shield { width: 70px; right: -24px; top: 262px; }
+  .deco-hero-link { width: 36px; right: auto; left: 196px; bottom: 52px; }
+  .deco-hero-phone { width: 84px; right: 22px; bottom: -50px; }
+  .deco-hero-mouse { width: 32px; left: calc(50% + 100px); top: 478px; }
+  .deco-hero-code { width: 110px; left: -54px; top: 292px; }
+  .deco-hero-check { width: 28px; left: 40px; top: 500px; }
+  .deco-hero-magnifier { width: 96px; left: 70px; bottom: -44px; }
+  .deco-hero-globe { width: 56px; left: 6px; bottom: 30px; }
 }
 
 /* 動きを減らす設定：ポン・揺れ・マウス追従をやめて、置いたまま見せる */
