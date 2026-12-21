@@ -1499,6 +1499,8 @@ body { font-size: 18px; line-height: 1.8; }
 /* JSで動かすとき */
 .lf-js .laptop-feature { height: 250vh; }
 .lf-js .lf-sticky { position: sticky; top: 0; height: 100vh; min-height: 0; padding: 0; }
+/* PC：パソコン全体を約7vh上げる。ただし蓋の上端（写真の高さの11%＝6.52vw）の上に24px以上の黄色を残す */
+.lf-js .lf-stage { margin-top: max(-7vh, 24px - 6.52vw); }
 
 /* スマホ：写真の左右は黄色の余白なので、画面より広く置いてパソコンを大きく見せる（はみ出しはセクションで切る） */
 @media (max-width: 750px) {
@@ -1507,6 +1509,7 @@ body { font-size: 18px; line-height: 1.8; }
   .lf-js .laptop-feature { height: 170vh; }
   .lf-js .lf-sticky { height: 100svh; align-items: center; padding: 0; }
   .lf-js .lf-frame::after { opacity: 1; }
+  .lf-js .lf-stage { margin-top: 0; }
 }
 
 /* 動きを減らす設定：固定と長いスクロールをやめ、開いた写真で止める */
