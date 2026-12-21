@@ -1558,10 +1558,10 @@ body { font-size: 18px; line-height: 1.8; }
 
 /* ファーストビュー：パソコン関連の素材だけ（右上ブラウザ・右下スマホ・ボタン横マウス／左下コード・見出し左のWi-Fi・左上の奥にフォルダ） */
 .deco-hero-browser { width: 280px; right: -80px; top: 100px; --r: -6deg; --i: 0; --fd: 6s; }
-.deco-hero-wifi { width: 40px; left: calc(50% - 470px); top: 330px; --r: -12deg; --i: 3; --fd: 4.2s; --fy: -10px; }
+.deco-hero-wifi { width: 44px; left: calc(50% - 250px); top: 30px; --r: -12deg; --i: 3; --fd: 4.2s; --fy: -10px; }
 .deco-hero-phone { width: 150px; right: 190px; bottom: -6px; z-index: 30; --r: 10deg; --i: 4; --fd: 5.8s; --fy: -6px; }
 .deco-hero-mouse { width: 44px; left: calc(50% + 170px); top: 560px; --r: -18deg; --i: 5; --fd: 3.6s; --fy: -5px; --fr: -4deg; }
-.deco-hero-code { width: 260px; left: -80px; top: 640px; --r: -8deg; --i: 1; --fd: 6.4s; }
+.deco-hero-code { width: 260px; left: -80px; top: 60px; --r: -8deg; --i: 1; --fd: 6.4s; }
 
 /* ぼかし素材（遠近感）
    - 奥（far）：少し小さめ・薄め・弱いぼかし、くっきりした素材より後ろ
@@ -1572,7 +1572,7 @@ body { font-size: 18px; line-height: 1.8; }
 @keyframes deco-pop-far { from { scale: 0.6; opacity: 0; } to { scale: 1; opacity: 0.6; } }
 .deco-blur--far { animation-name: deco-pop-far, deco-float; }
 
-.deco-hero-folder { width: 230px; left: calc(50% - 640px); top: 20px; --r: -10deg; --i: 2; --fd: 9.5s; }
+.deco-hero-folder { width: 230px; left: calc(50% - 760px); top: 640px; --r: -10deg; --i: 2; --fd: 9.5s; }
 
 /* ヒーローより下のセクション：見出しの上やセクションの入口に、1画面に1〜3個まで
    画面に入ったときにポンと出す（script.js が .is-in を付ける） */
@@ -1609,12 +1609,12 @@ html.deco-js .deco-s:not(.is-in) { animation-play-state: paused; }
 @media (max-width: 750px) {
   .deco-blur--near { filter: blur(7px); }
   /* ファーストビュー */
-  .deco-hero-folder { width: 90px; left: 6px; top: 34px; }
+  .deco-hero-folder { width: 96px; left: 10px; top: 500px; }
   .deco-hero-browser { width: 100px; right: -28px; top: 18px; }
-  .deco-hero-wifi { width: 34px; left: 36px; top: 540px; }
+  .deco-hero-wifi { width: 34px; left: 178px; top: 74px; }
   .deco-hero-phone { width: 76px; right: 22px; bottom: 0; }
   .deco-hero-mouse { width: 40px; left: calc(50% + 140px); top: 404px; }
-  .deco-hero-code { width: 110px; left: -54px; top: 292px; }
+  .deco-hero-code { width: 104px; left: -44px; top: 10px; }
   /* 下のセクション：詰め込まないよう、吹き出し・リンク・ベルは出さない */
   .deco-s-chat, .deco-s-link, .deco-s-bell { display: none; }
   .deco-s-check { width: 30px; left: 236px; top: 96px; }
@@ -1690,6 +1690,7 @@ html.deco-js .deco-s:not(.is-in) { animation-play-state: paused; }
   flex-direction: column;
   justify-content: space-between;
   padding: 24px 60px 56px;
+  justify-content: flex-start;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-12px);
@@ -1716,16 +1717,16 @@ html.deco-js .deco-s:not(.is-in) { animation-play-state: paused; }
   letter-spacing: 0.04em;
   cursor: pointer;
 }
-.menu-nav-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.menu-nav-list { list-style: none; flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2vh; text-align: center; padding-bottom: 4vh; }
 .menu-nav-link {
   display: inline-block;
   font-family: var(--font-jp-display);
-  font-size: clamp(40px, 6vw, 84px);
-  line-height: 1.2;
+  font-size: clamp(44px, 7.5vw, 120px);
+  line-height: 1.15;
   color: var(--ink-white);
   transition: transform 200ms var(--ease-out-firm), color 200ms ease;
 }
-.menu-nav-link:hover { transform: translateX(12px); color: var(--yellow); }
+.menu-nav-link:hover { transform: translateY(-4px); color: var(--yellow); }
 /* 開くときはリンクが少し遅れて静かに出る */
 .menu-nav-list li { opacity: 0; transform: translateY(10px); transition: opacity 300ms ease, transform 420ms var(--ease-out-firm); }
 .menu-overlay.is-open .menu-nav-list li { opacity: 1; transform: none; }
@@ -1768,7 +1769,7 @@ html.menu-open { overflow: hidden; }
   .menu-overlay { padding: 20px 20px 40px; }
   .menu-overlay-brand { font-size: 32px; }
   .menu-close-btn { width: 72px; height: 40px; font-size: 12px; }
-  .menu-nav-link { font-size: clamp(34px, 10vw, 48px); }
+  .menu-nav-link { font-size: clamp(36px, 11.5vw, 52px); }
   .footer-wordmarks { padding: 6vw 4vw 5vw; }
   .footer-wm-line { font-size: 30vw; }
 }

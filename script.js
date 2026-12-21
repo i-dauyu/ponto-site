@@ -253,7 +253,6 @@
 })();
 
 // アイコン素材（ページ全体）：カーソルが近づいた素材だけが動く。素材ごとに動き方と速さを変える
-//   shift＝カーソルから少し逃げるように位置がずれる／spin＝カーソルの側へ少し回る
 //   大きい素材はゆっくり小さく、小さい素材は少し速く大きめに。文字は動かさない
 // マウスがある端末だけ。動きを減らす設定のときは何もしない（スマホは今までどおり、ふわふわ揺れるだけ）
 // 下のセクションの素材：画面に入ったときにポンと出す
@@ -272,30 +271,34 @@
   if (!hero || !window.matchMedia) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-  // [動き方, 量（px または 度）, 追いつく速さ（0〜1、小さいほどゆっくり）, 反応する距離（px）]
+  // 動き方（素材ごとに違いが分かるように5種類）
+  //   flee＝カーソルから逃げる／lean＝カーソルに少し寄る／turn＝カーソルの側へ回る
+  //   swing＝近くにいる間、振り子のように揺れる（ベルが鳴るような動き）／grow＝少しふくらむ
+  // [動き方, 量（px・度・ふくらむ割合）, 追いつく速さ（0〜1、小さいほどゆっくり）, 反応する距離（px）]
+  // 大きい素材はゆっくり控えめ、小さい素材は速くはっきり。文字に届かない量に抑える
   var CONF = {
-    browser:   ['shift', 10, 0.035, 460],
-    code:      ['spin',   5, 0.035, 440],
-    bell:      ['spin',   7, 0.03,  420],
-    bookmark:  ['shift',  8, 0.03,  420],
-    mail:      ['shift', 12, 0.03,  440],
-    folder:    ['spin',   4, 0.03,  440],
-    chat:      ['shift', 12, 0.035, 420],
-    phone:     ['shift', 10, 0.05,  400],
-    magnifier: ['spin',  10, 0.06,  380],
-    shield:    ['spin',   9, 0.07,  340],
-    globe:     ['spin',  24, 0.11,  300],
-    check:     ['spin',  20, 0.14,  260],
-    link:      ['spin',  22, 0.14,  260],
-    wifi:      ['shift', 16, 0.14,  260],
-    mouse:     ['shift', 16, 0.14,  260]
+    browser:   ['lean',  12, 0.04,  460],
+    code:      ['turn',   8, 0.04,  440],
+    folder:    ['flee',  12, 0.03,  440],
+    phone:     ['swing',  7, 0.08,  380],
+    wifi:      ['grow', 0.35, 0.14, 260],
+    mouse:     ['flee',  20, 0.16,  260],
+    check:     ['grow', 0.35, 0.14, 260],
+    shield:    ['turn',  12, 0.07,  340],
+    chat:      ['lean',  14, 0.035, 420],
+    globe:     ['turn',  40, 0.05,  320],
+    link:      ['swing', 16, 0.12,  260],
+    magnifier: ['lean',  14, 0.06,  380],
+    bookmark:  ['swing', 10, 0.08,  300],
+    bell:      ['swing', 12, 0.06,  420],
+    mail:      ['lean',  12, 0.04,  400]
   };
 
   var items = [];
   document.querySelectorAll('.deco').forEach(function (el) {
     var m = el.className.match(/deco-(?:hero|s)-(\w+)/);
     var c = m && CONF[m[1]];
-    if (c) items.push({ el: el, mode: c[0], amp: c[1], k: c[2], R: c[3], cx: 0, cy: 0, x: 0, y: 0, a: 0, tx: 0, ty: 0, ta: 0 });
+    if (c) items.push({ el: el, mode: c[0], amp: c[1], k: c[2], R: c[3], cx: 0, cy: 0, x: 0, y: 0, a: 0, s: 1, f: 0, tx: 0, ty: 0, ta: 0, ts: 1 });
   });
   if (!items.length) return;
 
@@ -312,28 +315,33 @@
   }
 
   var px = 0, py = 0, inside = false, raf = 0;
-  function targets() {
+  function targets(now) {
     items.forEach(function (it) {
-      it.tx = it.ty = it.ta = 0;
+      it.tx = it.ty = it.ta = 0; it.ts = 1; it.f = 0;
       if (!inside) return;
       var dx = px + window.scrollX - it.cx, dy = py + window.scrollY - it.cy;
       var d = Math.sqrt(dx * dx + dy * dy) || 1;
       var f = Math.max(0, 1 - d / it.R);
       f = f * f * (3 - 2 * f);
-      if (it.mode === 'shift') { it.tx = -dx / d * it.amp * f; it.ty = -dy / d * it.amp * f; }
-      else { it.ta = (dx < 0 ? -1 : 1) * it.amp * f; }
+      it.f = f;
+      if (it.mode === 'flee') { it.tx = -dx / d * it.amp * f; it.ty = -dy / d * it.amp * f; }
+      else if (it.mode === 'lean') { it.tx = dx / d * it.amp * f; it.ty = dy / d * it.amp * f; }
+      else if (it.mode === 'turn') { it.ta = (dx < 0 ? -1 : 1) * it.amp * f; }
+      else if (it.mode === 'swing') { it.ta = Math.sin(now / 180) * it.amp * f; }
+      else if (it.mode === 'grow') { it.ts = 1 + it.amp * f; }
     });
   }
-  function frame() {
+  function frame(now) {
     raf = 0;
-    targets();
+    targets(now || performance.now());
     var moving = false;
     items.forEach(function (it) {
       it.x += (it.tx - it.x) * it.k;
       it.y += (it.ty - it.y) * it.k;
-      it.a += (it.ta - it.a) * it.k;
-      if (Math.abs(it.tx - it.x) > 0.05 || Math.abs(it.ty - it.y) > 0.05 || Math.abs(it.ta - it.a) > 0.05) moving = true;
-      it.el.style.transform = 'translate3d(' + it.x.toFixed(2) + 'px,' + it.y.toFixed(2) + 'px,0) rotate(' + it.a.toFixed(2) + 'deg)';
+      it.a += (it.ta - it.a) * (it.mode === 'swing' ? 0.25 : it.k);
+      it.s += (it.ts - it.s) * it.k;
+      if (Math.abs(it.tx - it.x) > 0.05 || Math.abs(it.ty - it.y) > 0.05 || Math.abs(it.ta - it.a) > 0.05 || Math.abs(it.ts - it.s) > 0.002 || (it.mode === 'swing' && it.f > 0)) moving = true;
+      it.el.style.transform = 'translate3d(' + it.x.toFixed(2) + 'px,' + it.y.toFixed(2) + 'px,0) rotate(' + it.a.toFixed(2) + 'deg) scale(' + it.s.toFixed(3) + ')';
     });
     if (moving) raf = requestAnimationFrame(frame);
   }
