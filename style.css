@@ -530,7 +530,8 @@ button {
   background-color: var(--bg-black);
   padding: 155px 0 120px;
   color: var(--ink-white);
-  overflow: hidden;
+  /* はみ出しは下の @supports で clip。hidden にすると制作例の固定（sticky）が効かなくなる */
+  overflow: visible;
   position: relative;
 }
 
@@ -1877,8 +1878,11 @@ html.menu-open { overflow: hidden; }
    - JSが動くときだけ html.wp-js。高さは script.js が「画面の高さ＋横に流す距離」にする
    - 動きを減らす設定・JSなしのときは、今までどおり横スワイプの並び
    ========================================================= */
-/* 固定（sticky）を効かせるため、ponto.についてのはみ出しは hidden ではなく clip で切る */
-.about-section { overflow: clip; }
+/* 固定（sticky）を効かせるため、ponto.についてのはみ出しは hidden ではなく clip で切る
+   clip が使えない古いブラウザでは切らない（横のはみ出しは body の overflow-x: hidden で隠れる） */
+@supports (overflow: clip) {
+  .about-section { overflow: clip; }
+}
 
 .wp-js .work-pin { position: relative; }
 .wp-js .work-sticky {

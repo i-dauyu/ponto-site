@@ -493,6 +493,7 @@
   var pin = document.getElementById('workPin');
   if (!pin || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var row = pin.querySelector('.client-row');
+  var sticky = pin.querySelector('.work-sticky');
   var cards = pin.querySelectorAll('.client-card');
   if (!row || !cards.length) return;
   document.documentElement.classList.add('wp-js');
@@ -511,7 +512,8 @@
     endX = Math.min(startX, vw - pad - rowW);
     dist = startX - endX;
     // 横に流す距離の分だけ縦にスクロールさせる（それより長くはしない）
-    pin.style.height = (window.innerHeight + dist) + 'px';
+    // 高さの基準は固定する箱（100svh）。スマホでアドレスバーが出入りしても長さが変わらないように
+    pin.style.height = ((sticky.offsetHeight || window.innerHeight) + dist) + 'px';
     update();
   }
   function progress() { return dist ? clamp(-pin.getBoundingClientRect().top / dist) : 0; }
