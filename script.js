@@ -219,7 +219,7 @@
 
     // 2. 閉じた → 半開き → 開いた（切り替え区間は短くして、手やベースが二重に見えないように）
     var h = range(p, 0.12, 0.17);
-    var o = range(p, 0.27, 0.32);
+    var o = range(p, 0.28, 0.31);
     half.style.opacity = h.toFixed(3);
     open.style.opacity = o.toFixed(3);
 
