@@ -251,3 +251,20 @@
   if (!shot.complete) shot.addEventListener('load', function () { measure(); render(); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); onScroll(); }).observe(screen);
 })();
+
+// ヒーローのアイコン：マウスの位置を -1〜1 で CSS 変数（--mx, --my）に渡す。動きは CSS の transition でなめらかにする
+// マウスがある端末だけ。動きを減らす設定のときは何もしない
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero || !window.matchMedia) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var x = 0, y = 0, raf = 0;
+  function apply() { raf = 0; hero.style.setProperty('--mx', x.toFixed(3)); hero.style.setProperty('--my', y.toFixed(3)); }
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    y = ((e.clientY - r.top) / r.height) * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  hero.addEventListener('pointerleave', function () { x = 0; y = 0; if (!raf) raf = requestAnimationFrame(apply); });
+})();
