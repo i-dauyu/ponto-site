@@ -485,3 +485,58 @@
   window.addEventListener('resize', update);
   update();
 })();
+
+// 制作例の横流れ：画面を止めて、縦スクロールの分だけカードを右から左へ流す
+// 最初は1枚目が丸ごと見える位置から始まり、最後は3枚が並んだところで固定が外れる
+// スクロールに直接合わせるので、止めたら止まり、戻すと横も戻る。動きを減らす設定のときは何もしない
+(function () {
+  var pin = document.getElementById('workPin');
+  if (!pin || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var row = pin.querySelector('.client-row');
+  var cards = pin.querySelectorAll('.client-card');
+  if (!row || !cards.length) return;
+  document.documentElement.classList.add('wp-js');
+
+  var startX = 0, endX = 0, dist = 0, raf = 0;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  function measure() {
+    var vw = document.documentElement.clientWidth;
+    var pad = vw <= 750 ? 20 : 60;
+    var rowW = row.scrollWidth;
+    var cardW = cards[0].offsetWidth;
+    // 始め：1枚目が丸ごと見える範囲で、画面の真ん中あたりから
+    startX = Math.max(pad, Math.min(vw * 0.5, vw - pad - cardW));
+    // 終わり：最後のカードの右端が、右の余白のところに来る
+    endX = Math.min(startX, vw - pad - rowW);
+    dist = startX - endX;
+    // 横に流す距離の分だけ縦にスクロールさせる（それより長くはしない）
+    pin.style.height = (window.innerHeight + dist) + 'px';
+    update();
+  }
+  function progress() { return dist ? clamp(-pin.getBoundingClientRect().top / dist) : 0; }
+  function update() {
+    raf = 0;
+    row.style.transform = 'translate3d(' + (startX - progress() * dist).toFixed(1) + 'px,0,0)';
+  }
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(row);
+
+  // キーボードでカードに移ったときは、そのカードが見える位置まで縦にスクロールする
+  cards.forEach(function (card, i) {
+    card.addEventListener('focus', function () {
+      var vw = document.documentElement.clientWidth;
+      var pad = vw <= 750 ? 20 : 60;
+      var left = card.offsetLeft, right = left + card.offsetWidth;
+      var x = startX - progress() * dist;
+      if (x + left >= pad && x + right <= vw - pad) return;
+      var needX = Math.max(endX, Math.min(startX, vw - pad - right));
+      var p = dist ? (startX - needX) / dist : 0;
+      var top = pin.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + p * dist, behavior: 'auto' });
+    });
+  });
+  measure();
+})();

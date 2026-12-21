@@ -1871,3 +1871,34 @@ html.menu-open { overflow: hidden; }
   38% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: -1; opacity: 0; }
 }
+
+/* =========================================================
+   制作例の横流れ：画面を止めて、縦スクロールの分だけカードを横に流す
+   - JSが動くときだけ html.wp-js。高さは script.js が「画面の高さ＋横に流す距離」にする
+   - 動きを減らす設定・JSなしのときは、今までどおり横スワイプの並び
+   ========================================================= */
+/* 固定（sticky）を効かせるため、ponto.についてのはみ出しは hidden ではなく clip で切る */
+.about-section { overflow: clip; }
+
+.wp-js .work-pin { position: relative; }
+.wp-js .work-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.wp-js .work-head { margin-top: 0; }
+.wp-js .client-row-wrap { overflow: visible; padding-left: 0; margin-top: 40px; }
+.wp-js .client-row { padding-right: 0; will-change: transform; }
+
+@media (max-width: 750px) {
+  .wp-js .client-row-wrap { margin-top: 28px; }
+  /* スマホ：カードは画面の8割ほど。文字は小さくしすぎない */
+  .client-card { width: min(320px, 82vw); }
+  .client-card--shot .client-name { font-size: 26px; }
+  .client-note { font-size: 13px; }
+}
