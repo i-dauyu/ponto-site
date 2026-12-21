@@ -61,9 +61,6 @@
               }, 180 + idx * 60);
             });
             observer.unobserve(target);
-          } else if (target.id === 'laptopFeature') {
-            target.classList.remove('pre-reveal');
-            observer.unobserve(target);
           } else if (target.id === 'pricingGrid') {
             const cards = target.querySelectorAll('.plan-card');
             cards.forEach(function (card, idx) {
@@ -76,7 +73,7 @@
         });
       }, { threshold: 0.15 });
 
-      ['weBuildHeading', 'laptopFeature', 'pricingGrid'].forEach(function (id) {
+      ['weBuildHeading', 'pricingGrid'].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) observer.observe(el);
       });
@@ -175,80 +172,93 @@
   if ('ResizeObserver' in window) new ResizeObserver(re).observe(hero);
 })();
 
-// ノートPCの演出：スクロール量に合わせて、入ってくる → 蓋が開く → 画面が点く → 画面の中がスクロール
-// transform と opacity だけを書きかえる。動きを減らす設定のときは何もしない（開いた状態で静止）
+// パソコンの演出：スクロール量に合わせて、閉じた写真が入ってくる → 半開き → 開く → 画面が点く → 画面の中がスクロール
+// 進行度を lerp でなめらかに追いかけ、rAF で transform / opacity だけを書きかえる。動きを減らす設定のときは何もしない
 (function () {
-  var section = document.getElementById('pcShow');
+  var section = document.getElementById('laptopFeature');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!section || reduced) return;
 
-  document.documentElement.classList.add('pc-js');
+  document.documentElement.classList.add('lf-js');
 
-  var pc = document.getElementById('pcBody');
-  var lid = document.getElementById('pcLid');
-  var shot = document.getElementById('pcShot');
-  var off = document.getElementById('pcScreenOff');
-  var glow = document.getElementById('pcGlow');
-  var screen = shot.parentElement;
-  var steps = Array.prototype.slice.call(section.querySelectorAll('.pc-step'));
-  var bars = steps.map(function (s) { return s.querySelector('.pc-step-bar'); });
+  var frame = document.getElementById('lfFrame');
+  var half = document.getElementById('lfHalf');
+  var open = document.getElementById('lfOpen');
+  var screen = document.getElementById('lfScreen');
+  var shot = document.getElementById('lfShot');
+  var off = document.getElementById('lfOff');
+  var glow = document.getElementById('lfGlow');
+  var steps = Array.prototype.slice.call(section.querySelectorAll('.lf-step'));
+  var bars = steps.map(function (s) { return s.querySelector('.lf-step-bar'); });
 
-  var CLOSED = -88, OPEN = -6; // 蓋の角度（度）
-  var travel = 0;              // 画面の中でスクショが動ける量（px）
-  var ticking = false;
+  var travel = 0;
+  var target = { enter: 0, p: 0 };
+  var cur = { enter: 0, p: 0 };
+  var raf = 0;
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function range(p, a, b) { return clamp((p - a) / (b - a)); }
 
-  function measure() {
-    travel = Math.max(0, shot.offsetHeight - screen.clientHeight);
-  }
+  function measure() { travel = Math.max(0, shot.offsetHeight - screen.clientHeight); }
 
-  function update() {
-    ticking = false;
+  function read() {
     var vh = window.innerHeight;
     var r = section.getBoundingClientRect();
-    var enter = clamp((vh - r.top) / vh);                    // 下から入ってくる
-    var p = clamp(-r.top / Math.max(1, r.height - vh));      // 固定中の進み具合
+    target.enter = clamp((vh - r.top) / vh);
+    target.p = clamp(-r.top / Math.max(1, r.height - vh));
+  }
 
-    // 1. 閉じたPCが下から入ってくる
-    var e = ease(enter);
-    pc.style.transform = 'translate3d(0,' + ((1 - e) * vh * 0.35).toFixed(1) + 'px,0)';
-    pc.style.opacity = clamp(enter * 1.8).toFixed(3);
+  function render() {
+    var vh = window.innerHeight;
+    var e = ease(cur.enter), p = cur.p;
 
-    // 2. 蓋がヒンジを軸に開く
-    var o = ease(clamp(p / 0.32));
-    lid.style.transform = 'rotateX(' + (CLOSED + (OPEN - CLOSED) * o).toFixed(2) + 'deg)';
+    // 1. 閉じた写真が下から入ってくる
+    frame.style.transform = 'translate3d(0,' + ((1 - e) * vh * 0.3).toFixed(1) + 'px,0)';
+    frame.style.opacity = clamp(cur.enter * 1.8).toFixed(3);
 
-    // 3. 画面が点灯する
-    off.style.opacity = (1 - clamp((p - 0.26) / 0.12)).toFixed(3);
-    glow.style.opacity = (clamp((p - 0.28) / 0.08) * (1 - clamp((p - 0.4) / 0.12)) * 0.9).toFixed(3);
+    // 2. 閉じた → 半開き → 開いた（切り替え区間は短くして、手やベースが二重に見えないように）
+    var h = range(p, 0.12, 0.17);
+    var o = range(p, 0.27, 0.32);
+    half.style.opacity = h.toFixed(3);
+    open.style.opacity = o.toFixed(3);
+
+    // 3. 画面が点灯する（開いた写真と一緒に出し、黒いオーバーレイを 1→0）
+    screen.style.opacity = o.toFixed(3);
+    off.style.opacity = (1 - range(p, 0.34, 0.44)).toFixed(3);
+    glow.style.opacity = (range(p, 0.36, 0.42) * (1 - range(p, 0.44, 0.54)) * 0.9).toFixed(3);
 
     // 4. 画面の中で縦長スクリーンショットがスクロールする
-    var s = ease(clamp((p - 0.44) / 0.5));
-    shot.style.transform = 'translate3d(0,' + (-s * travel).toFixed(1) + 'px,0)';
+    shot.style.transform = 'translate3d(0,' + (-ease(range(p, 0.48, 0.95)) * travel).toFixed(1) + 'px,0)';
 
     // 説明文：01 → 02 → 03 の順に強調
-    var c = clamp((p - 0.08) / 0.84) * 2;
+    var c = range(p, 0.08, 0.92) * 2;
     steps.forEach(function (el, i) {
       var level = clamp(1 - Math.abs(c - i) * 1.4);
-      el.style.opacity = ((0.28 + 0.72 * level) * clamp(enter * 1.5)).toFixed(3);
+      el.style.opacity = ((0.28 + 0.72 * level) * clamp(cur.enter * 1.5)).toFixed(3);
       el.style.transform = 'translate3d(0,' + ((1 - level) * 10).toFixed(1) + 'px,0)';
-      if (bars[i]) {
-        bars[i].style.transform = 'scaleX(' + level.toFixed(3) + ')';
-        bars[i].style.opacity = level.toFixed(3);
-      }
+      if (bars[i]) { bars[i].style.transform = 'scaleX(' + level.toFixed(3) + ')'; bars[i].style.opacity = level.toFixed(3); }
     });
   }
 
-  function onScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  function tick() {
+    // lerp：目標の進行度へ少しずつ近づける（逆スクロールでも同じように戻る）
+    cur.enter += (target.enter - cur.enter) * 0.18;
+    cur.p += (target.p - cur.p) * 0.18;
+    if (Math.abs(target.enter - cur.enter) < 0.0005) cur.enter = target.enter;
+    if (Math.abs(target.p - cur.p) < 0.0005) cur.p = target.p;
+    render();
+    raf = (cur.enter !== target.enter || cur.p !== target.p) ? requestAnimationFrame(tick) : 0;
   }
 
+  function onScroll() { read(); if (!raf) raf = requestAnimationFrame(tick); }
+
   measure();
-  update();
+  read();
+  cur.enter = target.enter; cur.p = target.p; // 初期表示はそのまま合わせる
+  render();
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { measure(); onScroll(); });
-  if (shot.complete) measure(); else shot.addEventListener('load', function () { measure(); update(); });
+  if (!shot.complete) shot.addEventListener('load', function () { measure(); render(); });
   if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); onScroll(); }).observe(screen);
 })();
